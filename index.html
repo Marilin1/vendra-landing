@@ -231,3 +231,856 @@
 
     .hero-card {
       background: var(--dark);
+      color: #f8fafc;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
+    }
+
+    .mock-step {
+      background: var(--dark-soft);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .mock-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .mock-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fdba74;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .mock-text {
+      font-size: 0.94rem;
+      color: #e2e8f0;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 44px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      color: var(--dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Pricing */
+    .pricing-section {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .price-card.featured {
+      background: #ffffff;
+      border: 2px solid var(--accent);
+      box-shadow: 0 18px 40px rgba(234, 88, 12, 0.12);
+    }
+
+    .save-tag {
+      position: absolute;
+      top: -13px;
+      right: 24px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .price-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .price-amount {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.03em;
+      margin: 12px 0 4px;
+    }
+
+    .price-amount span {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .vat-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .feature-list li {
+      padding: 8px 0;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .check {
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .portal-box {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .portal-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 0.95rem;
+    }
+
+    /* Terms & Legal */
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .legal-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .legal-card h3 {
+      font-size: 1.05rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .legal-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: #94a3b8;
+      padding: 44px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .footer-brand {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal h3 {
+      font-size: 1.25rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--dark);
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .grid-3,
+      .pricing-grid,
+      .legal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hide-mobile {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="statusBanner" class="status-banner"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-badge">V</span>
+        <span>Vendra</span>
+      </a>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button class="lang-btn active" data-lang="et">ET</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+        </div>
+        <button class="btn btn-outline btn-sm hide-mobile" onclick="openPortalModal()" data-i18n="nav_portal">Halda tellimust</button>
+        <a href="#pricing" class="btn btn-primary btn-sm" data-i18n="nav_cta">Alusta</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill" data-i18n="hero_pill">AI-põhine tööriist ehitusettevõtetele</div>
+          <h1 data-i18n="hero_title">Hinnapakkumised ehitusobjektilt 30 sekundiga</h1>
+          <p data-i18n="hero_sub">Räägi töömaht ja kogused telefonis sisse eesti, inglise või vene keeles. Vendra sobitab need sinu ettevõtte hinnakirjaga ja koostab kohe korrektse PDF-hinnapakkumise.</p>
+          <div class="hero-cta">
+            <a href="#pricing" class="btn btn-primary" data-i18n="hero_cta_primary">Vali pakett →</a>
+            <a href="#how" class="btn btn-outline" data-i18n="hero_cta_secondary">Kuidas see töötab?</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="mock-step">
+            <div class="mock-label" data-i18n="mock_1_lbl">1. Häälsõnum objektil</div>
+            <div class="mock-text" data-i18n="mock_1_txt">„Kipsseina ehitus 45 ruutmeetrit, pahteldus ja värvimine kaks kihti, lisaks 18 meetrit põrandaliistu.“</div>
+          </div>
+          <div class="mock-step">
+            <div class="mock-label" data-i18n="mock_2_lbl">2. Sinu hinnakiri + AI</div>
+            <div class="mock-text" data-i18n="mock_2_txt">Vendra leiab hinnakirjast täpsed ühikuhinnad, arvutab kogused ja lisab käibemaksu.</div>
+          </div>
+          <div class="mock-step">
+            <div class="mock-label" data-i18n="mock_3_lbl">3. Valmis PDF-pakkumine</div>
+            <div class="mock-text" data-i18n="mock_3_txt">Ettevõtte logoga professionaalne PDF on valmis kliendile saatmiseks 30 sekundiga.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="how_title">Kuidas Vendra säästab tunde kontoritööd?</h2>
+          <p data-i18n="how_sub">Unusta õhtused Exceli tabelid ja märkmikust ümberkirjutamine.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3 data-i18n="step1_title">Laadi üles oma hinnakiri</h3>
+            <p data-i18n="step1_desc">Lisa ettevõtte tööde ja materjalide hinnakiri (Excel või CSV). Vendra kasutab alati sinu enda hindu.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3 data-i18n="step2_title">Räägi tööd sisse</h3>
+            <p data-i18n="step2_desc">Salvesta objektil lühike häälsõnum eesti, inglise või vene keeles — tehisintellekt mõistab ehitustermineid ja koguseid.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3 data-i18n="step3_title">Saada valmis PDF</h3>
+            <p data-i18n="step3_desc">Kontrolli read üle, vajuta kinnita ja saada korrektne PDF-hinnapakkumine kliendile otse telefonist.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="pricing-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="price_title">Selged B2B paketid</h2>
+          <p data-i18n="price_sub">Alusta kuupaketiga või säästa aastapaketiga. Tellimuse saad igal ajal ühe klõpsuga tühistada.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Monthly -->
+          <div class="price-card">
+            <div>
+              <div class="price-title" data-i18n="plan_m_name">Vendra Starter</div>
+              <div class="price-amount">49 € <span data-i18n="per_month">/ kuu</span></div>
+              <div class="vat-note" data-i18n="vat_note">+ käibemaks 24% (KMKR ettevõtetele pöördmaksustamine EL-is)</div>
+              <ul class="feature-list">
+                <li><span class="check">✓</span> <span data-i18n="feat_1">Piiramatu arv PDF-hinnapakkumisi</span></li>
+                <li><span class="check">✓</span> <span data-i18n="feat_2">Oma ettevõtte hinnakirja üleslaadimine</span></li>
+                <li><span class="check">✓</span> <span data-i18n="feat_3">Hääletuvastus eesti, inglise ja vene keeles</span></li>
+                <li><span class="check">✓</span> <span data-i18n="feat_4">Ettevõtte rekvisiidid ja logo PDF-il</span></li>
+                <li><span class="check">✓</span> <span data-i18n="feat_5">Ilma pikaajalise lepinguta — tühista igal ajal</span></li>
+              </ul>
+            </div>
+            <button class="btn btn-outline" style="width:100%;" onclick="openCheckoutModal('starter')" data-i18n="btn_starter">Vali kuupakett (49 € + KM)</button>
+          </div>
+
+          <!-- Yearly -->
+          <div class="price-card featured">
+            <div class="save-tag" data-i18n="save_tag">2 kuud tasuta (säästad 98 €)</div>
+            <div>
+              <div class="price-title" data-i18n="plan_y_name">Vendra Aastapakett</div>
+              <div class="price-amount">490 € <span data-i18n="per_year">/ aasta</span></div>
+              <div class="vat-note" data-i18n="vat_note">+ käibemaks 24% (KMKR ettevõtetele pöördmaksustamine EL-is)</div>
+              <ul class="feature-list">
+                <li><span class="check">✓</span> <span data-i18n="feat_1">Piiramatu arv PDF-hinnapakkumisi</span></li>
+                <li><span class="check">✓</span> <span data-i18n="feat_2">Oma ettevõtte hinnakirja üleslaadimine</span></li>
+                <li><span class="check">✓</span> <span data-i18n="feat_3">Hääletuvastus eesti, inglise ja vene keeles</span></li>
+                <li><span class="check">✓</span> <span data-i18n="feat_y1">Hinnakirja seadistamise esmane tugi</span></li>
+                <li><span class="check">✓</span> <span data-i18n="feat_y2">Eelisjärjekorras klienditugi</span></li>
+              </ul>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="openCheckoutModal('yearly')" data-i18n="btn_yearly">Vali aastapakett (490 € + KM)</button>
+          </div>
+        </div>
+
+        <div class="portal-box">
+          <span data-i18n="portal_prompt">Sul on juba aktiivne tellimus?</span>
+          <button class="portal-link" onclick="openPortalModal()" data-i18n="portal_link">Ava kliendiportaal arvete ja tellimuse haldamiseks</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terms & Cancellation Info -->
+    <section id="terms">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="terms_title">Tellimistingimused ja klienditugi</h2>
+          <p data-i18n="terms_sub">Läbipaistvad B2B tingimused ettevõtetele.</p>
+        </div>
+
+        <div class="legal-grid">
+          <div class="legal-card">
+            <h3 data-i18n="term1_h">Arveldamine ja tühistamine</h3>
+            <p data-i18n="term1_p">Tellimus toimib ettemaksupõhise kuu- või aastatellimusena läbi Stripe makselahenduse. Tellimust saab igal ajal tühistada kliendiportaalis; teenus jääb aktiivseks kuni tasutud arveldusperioodi lõpuni.</p>
+          </div>
+          <div class="legal-card">
+            <h3 data-i18n="term2_h">Andmekaitse ja klienditugi</h3>
+            <p data-i18n="term2_p">Ettevõtte hinnakirju ja pakkumiste andmeid kasutatakse üksnes sinu konto hinnapakkumiste koostamiseks. Küsimuste korral kirjuta aadressil support@citychoice.ee — vastame tööpäeviti 24 tunni jooksul.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Vendra — CityChoice OÜ</div>
+        <div data-i18n="footer_copy">© 2026 CityChoice OÜ • Eesti • info@citychoice.ee</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://citychoice.ee" target="_blank" rel="noopener">CityChoice OÜ</a>
+        <a href="https://citychoice.ee/privaatsuspoliitika/" target="_blank" rel="noopener" data-i18n="footer_privacy">Privaatsuspoliitika</a>
+        <a href="mailto:support@citychoice.ee">support@citychoice.ee</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Checkout / Portal Modal -->
+  <div id="actionModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <h3 id="modalTitle">Alusta tellimust</h3>
+      <p id="modalDesc">Sisesta ettevõtte e-posti aadress, kuhu saadetakse arve ja ligipääs.</p>
+      <div class="input-group">
+        <label for="customerEmail" data-i18n="modal_email_lbl">Ettevõtte e-post</label>
+        <input type="email" id="customerEmail" placeholder="nimi@ettevote.ee" required />
+      </div>
+      <div id="modalError" class="error-msg"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" onclick="closeModal()" data-i18n="modal_cancel">Loobu</button>
+        <button id="modalSubmitBtn" class="btn btn-primary btn-sm" onclick="submitModalAction()" data-i18n="modal_continue">Jätka Stripe'is →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE_URL = "https://build-voice-ai-backend.onrender.com";
+    let currentLang = localStorage.getItem("vendra_lang") || "et";
+    let modalMode = "checkout";
+    let selectedPlan = "starter";
+
+    const translations = {
+      et: {
+        nav_portal: "Halda tellimust",
+        nav_cta: "Alusta",
+        hero_pill: "AI-põhine tööriist ehitusettevõtetele",
+        hero_title: "Hinnapakkumised ehitusobjektilt 30 sekundiga",
+        hero_sub: "Räägi töömaht ja kogused telefonis sisse eesti, inglise või vene keeles. Vendra sobitab need sinu ettevõtte hinnakirjaga ja koostab kohe korrektse PDF-hinnapakkumise.",
+        hero_cta_primary: "Vali pakett →",
+        hero_cta_secondary: "Kuidas see töötab?",
+        mock_1_lbl: "1. Häälsõnum objektil",
+        mock_1_txt: "„Kipsseina ehitus 45 ruutmeetrit, pahteldus ja värvimine kaks kihti, lisaks 18 meetrit põrandaliistu.“",
+        mock_2_lbl: "2. Sinu hinnakiri + AI",
+        mock_2_txt: "Vendra leiab hinnakirjast täpsed ühikuhinnad, arvutab kogused ja lisab käibemaksu.",
+        mock_3_lbl: "3. Valmis PDF-pakkumine",
+        mock_3_txt: "Ettevõtte logoga professionaalne PDF on valmis kliendile saatmiseks 30 sekundiga.",
+        how_title: "Kuidas Vendra säästab tunde kontoritööd?",
+        how_sub: "Unusta õhtused Exceli tabelid ja märkmikust ümberkirjutamine.",
+        step1_title: "Laadi üles oma hinnakiri",
+        step1_desc: "Lisa ettevõtte tööde ja materjalide hinnakiri (Excel või CSV). Vendra kasutab alati sinu enda hindu.",
+        step2_title: "Räägi tööd sisse",
+        step2_desc: "Salvesta objektil lühike häälsõnum eesti, inglise või vene keeles — tehisintellekt mõistab ehitustermineid ja koguseid.",
+        step3_title: "Saada valmis PDF",
+        step3_desc: "Kontrolli read üle, vajuta kinnita ja saada korrektne PDF-hinnapakkumine kliendile otse telefonist.",
+        price_title: "Selged B2B paketid",
+        price_sub: "Alusta kuupaketiga või säästa aastapaketiga. Tellimuse saad igal ajal ühe klõpsuga tühistada.",
+        plan_m_name: "Vendra Starter",
+        plan_y_name: "Vendra Aastapakett",
+        per_month: "/ kuu",
+        per_year: "/ aasta",
+        vat_note: "+ käibemaks 24% (KMKR ettevõtetele pöördmaksustamine EL-is)",
+        save_tag: "2 kuud tasuta (säästad 98 €)",
+        feat_1: "Piiramatu arv PDF-hinnapakkumisi",
+        feat_2: "Oma ettevõtte hinnakirja üleslaadimine",
+        feat_3: "Hääletuvastus eesti, inglise ja vene keeles",
+        feat_4: "Ettevõtte rekvisiidid ja logo PDF-il",
+        feat_5: "Ilma pikaajalise lepinguta — tühista igal ajal",
+        feat_y1: "Hinnakirja seadistamise esmane tugi",
+        feat_y2: "Eelisjärjekorras klienditugi",
+        btn_starter: "Vali kuupakett (49 € + KM)",
+        btn_yearly: "Vali aastapakett (490 € + KM)",
+        portal_prompt: "Sul on juba aktiivne tellimus?",
+        portal_link: "Ava kliendiportaal arvete ja tellimuse haldamiseks",
+        terms_title: "Tellimistingimused ja klienditugi",
+        terms_sub: "Läbipaistvad B2B tingimused ettevõtetele.",
+        term1_h: "Arveldamine ja tühistamine",
+        term1_p: "Tellimus toimib ettemaksupõhise kuu- või aastatellimusena läbi Stripe makselahenduse. Tellimust saab igal ajal tühistada kliendiportaalis; teenus jääb aktiivseks kuni tasutud arveldusperioodi lõpuni.",
+        term2_h: "Andmekaitse ja klienditugi",
+        term2_p: "Ettevõtte hinnakirju ja pakkumiste andmeid kasutatakse üksnes sinu konto hinnapakkumiste koostamiseks. Küsimuste korral kirjuta aadressil support@citychoice.ee — vastame tööpäeviti 24 tunni jooksul.",
+        footer_copy: "© 2026 CityChoice OÜ • Eesti • info@citychoice.ee",
+        footer_privacy: "Privaatsuspoliitika",
+        modal_email_lbl: "Ettevõtte e-post",
+        modal_cancel: "Loobu",
+        modal_continue: "Jätka Stripe'is →",
+        modal_checkout_title: "Vendra tellimuse vormistamine",
+        modal_checkout_desc: "Sisesta ettevõtte e-posti aadress, kuhu saadetakse arve ja konto ligipääs.",
+        modal_portal_title: "Kliendiportaali avamine",
+        modal_portal_desc: "Sisesta tellimusega seotud e-posti aadress, et hallata paketti, maksekaarti või arveid.",
+        err_email: "Palun sisesta korrektne e-posti aadress.",
+        err_server: "Ühendus serveriga võtab hetke (server ärkab). Palun proovi 10 sekundi pärast uuesti.",
+        banner_success: "Makse õnnestus! Sinu Vendra tellimus on aktiveeritud.",
+        banner_canceled: "Makse katkestati. Saad igal ajal uuesti sobiva paketi valida."
+      },
+      en: {
+        nav_portal: "Manage subscription",
+        nav_cta: "Get Started",
+        hero_pill: "AI-Powered Tool for Construction Companies",
+        hero_title: "Construction Price Quotes from Site in 30 Seconds",
+        hero_sub: "Speak the scope of work and quantities into your phone in Estonian, English, or Russian. Vendra matches your company price list and generates a ready-to-send PDF quote instantly.",
+        hero_cta_primary: "Choose a Plan →",
+        hero_cta_secondary: "How it works",
+        mock_1_lbl: "1. Voice note on site",
+        mock_1_txt: "“Drywall installation 45 square meters, plastering and two coats of paint, plus 18 meters of skirting boards.”",
+        mock_2_lbl: "2. Your price list + AI",
+        mock_2_txt: "Vendra matches exact unit prices from your uploaded price list, calculates totals, and adds VAT.",
+        mock_3_lbl: "3. Ready PDF quote",
+        mock_3_txt: "A branded professional PDF quote is ready to send to your client in 30 seconds.",
+        how_title: "How Vendra Saves Hours of Office Work",
+        how_sub: "Eliminate late-night spreadsheets and manual price lookups.",
+        step1_title: "Upload your price list",
+        step1_desc: "Import your company labor and material price list (Excel or CSV). Vendra always uses your exact rates.",
+        step2_title: "Record a voice note",
+        step2_desc: "Speak the work details on site in Estonian, English, or Russian — AI understands construction terms and quantities.",
+        step3_title: "Send the PDF quote",
+        step3_desc: "Review the line items, confirm, and send a clean PDF quotation to your client directly from your phone.",
+        price_title: "Simple B2B Pricing",
+        price_sub: "Start monthly or save with an annual plan. Cancel anytime with one click.",
+        plan_m_name: "Vendra Starter",
+        plan_y_name: "Vendra Annual",
+        per_month: "/ month",
+        per_year: "/ year",
+        vat_note: "+ 24% VAT (0% reverse charge for valid EU VAT-registered businesses)",
+        save_tag: "2 months free (save €98)",
+        feat_1: "Unlimited PDF price quotations",
+        feat_2: "Custom company price list upload",
+        feat_3: "Voice recognition in Estonian, English & Russian",
+        feat_4: "Company details and logo on PDF quotes",
+        feat_5: "No long-term lock-in — cancel anytime",
+        feat_y1: "Initial price list setup assistance",
+        feat_y2: "Priority customer support",
+        btn_starter: "Start Monthly (€49 + VAT)",
+        btn_yearly: "Choose Annual (€490 + VAT)",
+        portal_prompt: "Already have an active subscription?",
+        portal_link: "Open Customer Portal to manage billing & invoices",
+        terms_title: "Subscription Terms & Support",
+        terms_sub: "Transparent B2B terms for construction businesses.",
+        term1_h: "Billing & Cancellation",
+        term1_p: "Subscriptions are billed in advance on a monthly or annual cycle via Stripe. You can cancel anytime through the Customer Portal; access remains active until the end of the paid billing period.",
+        term2_h: "Data Privacy & Support",
+        term2_p: "Your company price lists and quote data are used solely to generate your quotations. For assistance, contact support@citychoice.ee — we respond within 24 hours on business days.",
+        footer_copy: "© 2026 CityChoice OÜ • Estonia • info@citychoice.ee",
+        footer_privacy: "Privacy Policy",
+        modal_email_lbl: "Company email",
+        modal_cancel: "Cancel",
+        modal_continue: "Continue to Stripe →",
+        modal_checkout_title: "Complete Your Vendra Subscription",
+        modal_checkout_desc: "Enter your company email address for invoices and account access.",
+        modal_portal_title: "Open Customer Portal",
+        modal_portal_desc: "Enter the email address linked to your subscription to manage your plan, card, or invoices.",
+        err_email: "Please enter a valid email address.",
+        err_server: "Connecting to server (waking up instance). Please try again in 10 seconds.",
+        banner_success: "Payment successful! Your Vendra subscription is now active.",
+        banner_canceled: "Checkout was canceled. You can choose a plan anytime."
+      },
+      ru: {
+        nav_portal: "Управление подпиской",
+        nav_cta: "Начать",
+        hero_pill: "ИИ-инструмент для строительных компаний",
+        hero_title: "Сметы и предложения со стройплощадки за 30 секунд",
+        hero_sub: "Надиктуйте объём работ в телефон на эстонском, английском или русском языке. Vendra сопоставит данные с вашим прайс-листом и сразу сформирует готовое PDF-предложение.",
+        hero_cta_primary: "Выбрать тариф →",
+        hero_cta_secondary: "Как это работает?",
+        mock_1_lbl: "1. Голосовое сообщение на объекте",
+        mock_1_txt: "«Монтаж гипсокартона 45 квадратных метров, шпаклёвка и покраска в два слоя, плюс 18 метров плинтуса».",
+        mock_2_lbl: "2. Ваш прайс-лист + ИИ",
+        mock_2_txt: "Vendra находит точные расценки из вашего прайс-листа, рассчитывает объёмы и добавляет НДС.",
+        mock_3_lbl: "3. Готовое PDF-предложение",
+        mock_3_txt: "Профессиональный PDF с реквизитами вашей компании готов к отправке клиенту за 30 секунд.",
+        how_title: "Как Vendra экономит часы офисной работы",
+        how_sub: "Забудьте о вечерних таблицах Excel и ручном пересчёте позиций.",
+        step1_title: "Загрузите свой прайс-лист",
+        step1_desc: "Добавьте прайс-лист работ и материалов компании (Excel или CSV). Vendra всегда использует ваши цены.",
+        step2_title: "Надиктуйте объём работ",
+        step2_desc: "Запишите короткое голосовое сообщение на объекте на эстонском, английском или русском языке.",
+        step3_title: "Отправьте готовый PDF",
+        step3_desc: "Проверьте позиции, подтвердите и отправьте аккуратное коммерческое предложение клиенту прямо с телефона.",
+        price_title: "Прозрачные B2B тарифы",
+        price_sub: "Начните с месячного тарифа или сэкономьте с годовым. Отменить подписку можно в любой момент.",
+        plan_m_name: "Vendra Starter",
+        plan_y_name: "Vendra Годовой",
+        per_month: "/ месяц",
+        per_year: "/ год",
+        vat_note: "+ НДС 24% (обратное налогообложение для плательщиков НДС в ЕС)",
+        save_tag: "2 месяца бесплатно (экономия 98 €)",
+        feat_1: "Неограниченное количество PDF-предложений",
+        feat_2: "Загрузка собственного прайс-листа компании",
+        feat_3: "Распознавание речи на эстонском, английском и русском",
+        feat_4: "Реквизиты и логотип компании в PDF",
+        feat_5: "Без долгосрочных обязательств — отмена в любое время",
+        feat_y1: "Помощь в первичной настройке прайс-листа",
+        feat_y2: "Приоритетная поддержка клиентов",
+        btn_starter: "Месячный тариф (49 € + НДС)",
+        btn_yearly: "Годовой тариф (490 € + НДС)",
+        portal_prompt: "Уже есть активная подписка?",
+        portal_link: "Открыть портал клиента для управления счетами и подпиской",
+        terms_title: "Условия подписки и поддержка",
+        terms_sub: "Прозрачные B2B-условия для строительных компаний.",
+        term1_h: "Оплата и отмена подписки",
+        term1_p: "Подписка оплачивается авансом помесячно или ежегодно через Stripe. Отменить подписку можно в любое время в портале клиента; доступ сохраняется до конца оплаченного периода.",
+        term2_h: "Защита данных и поддержка",
+        term2_p: "Прайс-листы и данные компании используются исключительно для формирования ваших предложений. По всем вопросам пишите на support@citychoice.ee — отвечаем в течение 24 часов по рабочим дням.",
+        footer_copy: "© 2026 CityChoice OÜ • Эстония • info@citychoice.ee",
+        footer_privacy: "Политика конфиденциальности",
+        modal_email_lbl: "E-mail компании",
+        modal_cancel: "Отмена",
+        modal_continue: "Перейти в Stripe →",
+        modal_checkout_title: "Оформление подписки Vendra",
+        modal_checkout_desc: "Введите рабочий e-mail компании для получения счетов и доступа к аккаунту.",
+        modal_portal_title: "Вход в портал клиента",
+        modal_portal_desc: "Введите e-mail, привязанный к подписке, для управления тарифом, картой или счетами.",
+        err_email: "Пожалуйста, введите корректный e-mail.",
+        err_server: "Сервер запускается. Пожалуйста, повторите попытку через 10 секунд.",
+        banner_success: "Оплата прошла успешно! Ваша подписка Vendra активирована.",
+        banner_canceled: "Оплата отменена. Вы можете выбрать тариф в любое время."
+      }
+    };
+
+    function applyLanguage(lang) {
+      currentLang = translations[lang] ? lang : "et";
+      localStorage.setItem("vendra_lang", currentLang);
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+
+      const dict = translations[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    function openCheckoutModal(plan) {
+      modalMode = "checkout";
+      selectedPlan = plan;
+      const dict = translations[currentLang];
+      document.getElementById("modalTitle").textContent = dict.modal_checkout_title;
+      document.getElementById("modalDesc").textContent = dict.modal_checkout_desc;
+      document.getElementById("modalError").style.display = "none";
+      document.getElementById("actionModal").classList.add("open");
+      document.getElementById("customerEmail").focus();
+    }
+
+    function openPortalModal() {
+      modalMode = "portal";
+      const dict = translations[currentLang];
+      document.getElementById("modalTitle").textContent = dict.modal_portal_title;
+      document.getElementById("modalDesc").textContent = dict.modal_portal_desc;
+      document.getElementById("modalError").style.display = "none";
+      document.getElementById("actionModal").classList.add("open");
+      document.getElementById("customerEmail").focus();
+    }
+
+    function closeModal() {
+      document.getElementById("actionModal").classList.remove("open");
+    }
+
+    async function postWithFallback(paths, payload) {
+      let lastError = null;
+      for (const path of paths) {
+        try {
+          const res = await fetch(`${API_BASE_URL}${path}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (res.status === 404) continue;
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || "Request failed");
+          return data;
+        } catch (err) {
+          lastError = err;
+        }
+      }
+      throw lastError || new Error("Endpoint unavailable");
+    }
+
+    async function submitModalAction() {
+      const emailInput = document.getElementById("customerEmail");
+      const errorEl = document.getElementById("modalError");
+      const submitBtn = document.getElementById("modalSubmitBtn");
+      const dict = translations[currentLang];
+      const email = emailInput.value.trim();
+
+      if (!email || !email.includes("@")) {
+        errorEl.textContent = dict.err_email;
+        errorEl.style.display = "block";
+        return;
+      }
+
+      errorEl.style.display = "none";
+      submitBtn.disabled = true;
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = "...";
+
+      try {
+        if (modalMode === "checkout") {
+          const data = await postWithFallback(
+            ["/stripe/create-checkout-session", "/create-checkout-session", "/api/stripe/create-checkout-session"],
+            {
+              email: email,
+              plan: selectedPlan,
+              tier: selectedPlan,
+              billing_cycle: selectedPlan
+            }
+          );
+          const redirectUrl = data.checkout_url || data.url;
+          if (redirectUrl) {
+            window.location.href = redirectUrl;
+            return;
+          }
+        } else {
+          const data = await postWithFallback(
+            ["/stripe/create-portal-session", "/create-portal-session", "/api/stripe/create-portal-session"],
+            { email: email }
+          );
+          const portalUrl = data.portal_url || data.url;
+          if (portalUrl) {
+            window.location.href = portalUrl;
+            return;
+          }
+        }
+        throw new Error("No URL returned");
+      } catch (err) {
+        errorEl.textContent = dict.err_server;
+        errorEl.style.display = "block";
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    }
+
+    // Initialize language and check Stripe redirect query params
+    applyLanguage(currentLang);
+    const params = new URLSearchParams(window.location.search);
+    const banner = document.getElementById("statusBanner");
+    if (params.get("success") === "true") {
+      banner.textContent = translations[currentLang].banner_success;
+      banner.classList.add("success");
+    } else if (params.get("canceled") === "true") {
+      banner.textContent = translations[currentLang].banner_canceled;
+      banner.classList.add("canceled");
+    }
+  </script>
+</body>
+</html>
