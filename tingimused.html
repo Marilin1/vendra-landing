@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kasutustingimused — Vendra</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --card: #ffffff;
+      --text: #1f1f1f;
+      --muted: #5c5c5c;
+      --accent: #ea6b35;
+      --border: #e6e2dc;
+      --footer-bg: #545454;
+      --footer-text: #f2f2f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background-color: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      transition: border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    main {
+      max-width: 820px;
+      width: 100%;
+      margin: 12px auto 60px;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 36px;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .updated {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: #2c2c2c;
+    }
+
+    strong {
+      color: var(--text);
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    footer {
+      background-color: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 26px 20px;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--footer-text);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 26px 20px;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="brand">
+      <span class="brand-icon">V</span>
+      <span>Vendra</span>
+    </a>
+    <a href="/" class="back-link">← Tagasi avalehele</a>
+  </header>
+
+  <main>
+    <article class="card">
+      <h1>Vendra kasutustingimused</h1>
+      <p class="updated">Kehtivad alates: 11.12.2026</p>
+
+      <h2>1. Üldsätted ja teenusepakkuja</h2>
+      <p>Käesolevad kasutustingimused (edaspidi <strong>Tingimused</strong>) reguleerivad veebilehe <strong>vendra.ee</strong> ja mobiilirakenduse <strong>Vendra</strong> (edaspidi ühiselt <strong>Teenus</strong>) kasutamist. Teenuse osutaja on <strong>CityChoice OÜ</strong> (registrikood: 16835698, aadress: Tammistu tee 10-6, Linte küla, Räpina vald, Põlva maakond, e-post: <a href="mailto:support@citychoice.ee">support@citychoice.ee</a>, edaspidi <strong>Teenusepakkuja</strong>).</p>
+      <p>Teenus on suunatud eelkõige majandus- ja kutsetegevuses tegutsevatele juriidilistele ja füüsilistele isikutele (edaspidi <strong>Kasutaja</strong>). Konto loomisel või Teenuse kasutamisel kinnitab Kasutaja, et on Tingimustega tutvunud ja nõustub nendega.</p>
+
+      <h2>2. Teenuse sisu ja tehisintellekti väljundite kontrollikohustus</h2>
+      <p>Vendra on tarkvarateenus, mis võimaldab Kasutajal luua häälmärkmete ja tekstisisestuste põhjal struktureeritud hinnapakkumiste PDF-dokumente tehisintellekti abil.</p>
+      <p>Tehisintellekti koostatud tekstid, mahuarvutused, ühikuhinnad ja kokkuvõtted on abivahend pakkumise ettevalmistamiseks. <strong>Kasutaja kohustub iga genereeritud hinnapakkumise sisu, numbrid, arvutuskäigud, tingimused ja maksustamise enne lõppkliendile edastamist iseseisvalt üle kontrollima ja kinnitama.</strong> Teenusepakkuja ei vastuta kahju, saamata jäänud tulu ega lepinguliste vaidluste eest, mis tulenevad Kasutaja poolt kontrollimata või ebatäpsete andmetega väljastatud hinnapakkumisest.</p>
+
+      <h2>3. Kasutajakonto ja lubatud kasutus</h2>
+      <p>Kasutaja vastutab oma kasutajakonto sisselogimisandmete konfidentsiaalsuse ning konto kaudu tehtud toimingute eest. Kahtlusest, et konto andmed on sattunud kolmandate isikute kätte, tuleb viivitamata teavitada aadressil <a href="mailto:support@citychoice.ee">support@citychoice.ee</a>.</p>
+      <p>Teenust on keelatud kasutada ebaseaduslikul eesmärgil, pahavara edastamiseks, süsteemi turvameetmete või mahupiirangute eiramiseks ning tegevuseks, mis kahjustab Teenuse kättesaadavust teistele kasutajatele.</p>
+
+      <h2>4. Paketid, hinnad ja tasumine</h2>
+      <p>Teenuse kasutamine toimub valitud teenusepaketi alusel vastavalt veebilehel vendra.ee või mobiilirakenduses avaldatud hinnakirjale ja pakkumiste mahupiirangutele (näiteks kuupakett mahuga kuni 25 hinnapakkumist kuus või aastapakett). Hindadele lisandub Eesti Vabariigis kehtiv käibemaks, kui see seaduse järgi kohaldub.</p>
+      <p>Veebilehe vendra.ee kaudu tellides töötleb makseid makseteenuse pakkuja <strong>Stripe</strong>. Google Play kaudu tellides kohalduvad lisaks Google Play arveldus- ja tellimustingimused.</p>
+      <p>Tasuline tellimus pikeneb automaatselt järgmiseks arveldusperioodiks (kuuks või aastaks), kui Kasutaja ei tühista tellimust enne jooksva perioodi lõppu oma konto seadetes või vastavas rakendusepoes. Juba alanud arveldusperioodi eest tasutud tasusid tagasi ei maksta, välja arvatud juhul, kui seadusest tuleneb teisiti või Teenus ei ole Teenusepakkuja süül olulisel määral kättesaadav.</p>
+
+      <h2>5. Intellektuaalne omand ja kasutaja andmed</h2>
+      <p>Kõik Teenuse tarkvara, kujunduse, kaubamärgi ja lähtekoodiga seotud autoriõigused kuuluvad CityChoice OÜ-le.</p>
+      <p>Kasutaja sisestatud häälmärkmed, ettevõtte rekvisiidid ja loodud hinnapakkumised kuuluvad Kasutajale. Kasutaja annab Teenusepakkujale õiguse neid andmeid töödelda ja säilitada ulatuses, mis on vajalik Teenuse tehniliseks toimimiseks ja hinnapakkumiste koostamiseks.</p>
+
+      <h2>6. Isikuandmete kaitse</h2>
+      <p>Isikuandmete töötlemise tingimused on sätestatud veebilehel vendra.ee avaldatud <strong>Privaatsuspoliitikas</strong>, mis on käesolevate Tingimuste lahutamatu osa.</p>
+
+      <h2>7. Teenuse kättesaadavus ja vastutuse piirang</h2>
+      <p>Teenust pakutakse põhimõttel „nagu on“ (<em>as is</em>). Teenusepakkuja teeb mõistlikke pingutusi Teenuse tõrgeteta toimimiseks, kuid ei garanteeri katkestusteta tööd (sealhulgas kolmandate osapoolte pilve-, makse- või tehisintellektiteenuste tõrgete korral).</p>
+      <p>Teenusepakkuja koguvastutus mistahes nõuete eest on piiratud summaga, mille Kasutaja on Teenuse eest tasunud viimase 12 kuu jooksul (või viimase kuutasu ulatuses, kui Teenust on kasutatud lühemat aega). Teenusepakkuja ei vastuta kaudse kahju ega saamata jäänud tulu eest, välja arvatud tahtluse või raske hooletuse korral.</p>
+
+      <h2>8. Tingimuste muutmine ja kohalduv õigus</h2>
+      <p>Teenusepakkujal on õigus Tingimusi ühepoolselt muuta, avaldades uuendatud versiooni veebilehel vendra.ee ja teavitades olulistest muudatustest ette e-posti teel. Teenuse jätkuv kasutamine pärast muudatuste jõustumist loetakse uute Tingimustega nõustumiseks.</p>
+      <p>Tingimustele kohaldub Eesti Vabariigi õigus. Vaidlused püütakse lahendada läbirääkimiste teel; kokkuleppe mittesaavutamisel lahendatakse vaidlus Tartu Maakohtus.</p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>Vendra — CityChoice OÜ</div>
+      <div class="footer-links">
+        <a href="/tingimused.html">Kasutustingimused</a>
+        <a href="mailto:support@citychoice.ee">support@citychoice.ee</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
