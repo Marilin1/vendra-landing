@@ -3,26 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vendra — Hinnapakkumised häälest PDF-iks ehitusettevõtetele</title>
-  <meta name="description" content="Koosta ehitus- ja remonditööde hinnapakkumised otse objektil. Räägi töö maht sisse ja Vendra AI koostab sinu hinnakirja põhjal korrektse PDF-pakkumise." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D95D39'/%3E%3Cpath d='M18 18L32 48L46 18H38.5L32 33.5L25.5 18H18Z' fill='white'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Vendra — AI hinnapakkumised ehitusettevõtetele 30 sekundiga</title>
+  <meta name="description" content="Koosta korrektsed PDF-hinnapakkumised otse ehitusobjektilt 30 sekundiga. Räägi töömaht sisse eesti, inglise või vene keeles." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ea580c'/%3E%3Cpath d='M18 18L32 48L46 18H38.5L32 33.5L25.5 18H18Z' fill='white'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --primary: #D95D39;
-      --primary-dark: #B84726;
-      --primary-soft: #FDF3EF;
-      --primary-border: #F4D3C7;
-      --bg: #FFFFFF;
-      --bg-alt: #FAF8F6;
-      --text: #182026;
-      --text-muted: #52606D;
-      --border: #E6E1DC;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --dark: #0f172a;
+      --dark-soft: #1e293b;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: #fff7ed;
+      --success: #16a34a;
       --radius: 14px;
-      --shadow-sm: 0 2px 8px rgba(24, 32, 38, 0.05);
-      --shadow-md: 0 12px 32px rgba(24, 32, 38, 0.08);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
     }
 
     * {
@@ -36,11 +34,10 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
+      color: var(--text);
       line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
     }
 
     a {
@@ -50,246 +47,279 @@
 
     .container {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 20px;
     }
 
-    /* Header */
+    /* Status Banner */
+    .status-banner {
+      display: none;
+      padding: 14px 20px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .status-banner.success {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .status-banner.canceled {
+      display: block;
+      background: #fef3c7;
+      color: #92400e;
+      border-bottom: 1px solid #fde68a;
+    }
+
+    /* Navbar */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
 
-    .nav-wrap {
+    .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
       height: 72px;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-weight: 800;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
+      color: var(--dark);
       letter-spacing: -0.02em;
     }
 
-    .brand-icon {
-      width: 38px;
-      height: 38px;
+    .brand-badge {
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
-      background: var(--primary);
-      display: flex;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(217, 93, 57, 0.28);
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
-      font-size: 0.95rem;
+      gap: 22px;
+      font-size: 0.92rem;
       font-weight: 500;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
     .nav-links a:hover {
-      color: var(--primary);
+      color: var(--accent);
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
+      gap: 8px;
       padding: 12px 22px;
       border-radius: 10px;
-      transition: all 0.2s ease;
+      font-weight: 600;
+      font-size: 0.95rem;
       cursor: pointer;
       border: none;
+      transition: all 0.18s ease;
     }
 
     .btn-primary {
-      background: var(--primary);
-      color: #FFFFFF;
-      box-shadow: 0 4px 14px rgba(217, 93, 57, 0.28);
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.25);
     }
 
     .btn-primary:hover {
-      background: var(--primary-dark);
+      background: var(--accent-hover);
       transform: translateY(-1px);
     }
 
-    .btn-secondary {
-      background: #FFFFFF;
-      color: var(--text);
+    .btn-outline {
+      background: #ffffff;
+      color: var(--dark);
       border: 1px solid var(--border);
     }
 
-    .btn-secondary:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-soft);
+    .btn-outline:hover {
+      background: var(--accent-soft);
+      border-color: #fed7aa;
+      color: var(--accent-hover);
     }
 
     .btn-sm {
-      padding: 9px 16px;
-      font-size: 0.88rem;
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      background: none;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      cursor: pointer;
-      color: var(--text);
+      padding: 8px 14px;
+      font-size: 0.85rem;
     }
 
     /* Hero */
     .hero {
-      padding: 72px 0 84px;
-      background: linear-gradient(180deg, var(--primary-soft) 0%, #FFFFFF 100%);
+      padding: 72px 0 68px;
+      background: radial-gradient(circle at top right, #fff7ed 0%, #f8fafc 58%);
       border-bottom: 1px solid var(--border);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 44px;
       align-items: center;
     }
 
-    .badge {
+    .pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #FFFFFF;
-      border: 1px solid var(--primary-border);
-      color: var(--primary-dark);
-      font-size: 0.85rem;
-      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid #fed7aa;
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 20px;
-    }
-
-    .badge-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
     }
 
     h1 {
-      font-size: clamp(2.1rem, 4vw, 3.1rem);
-      font-weight: 800;
+      font-size: clamp(2.1rem, 4vw, 3.05rem);
       line-height: 1.15;
+      color: var(--dark);
       letter-spacing: -0.03em;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero p {
-      font-size: 1.12rem;
-      color: var(--text-muted);
-      margin-bottom: 32px;
-      max-width: 560px;
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 580px;
     }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 24px;
+      gap: 12px;
+      margin-bottom: 22px;
     }
 
-    .hero-note {
-      font-size: 0.88rem;
-      color: var(--text-muted);
+    .hero-highlights {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 500;
     }
 
-    .hero-note span {
+    .hero-highlights span {
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
-    /* Hero Demo Card */
-    .demo-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
+    /* Hero Visual Preview Card */
+    .hero-card {
+      background: var(--dark);
+      color: #f8fafc;
       border-radius: 18px;
       padding: 24px;
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
     }
 
-    .voice-box {
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
+    .mock-step {
+      background: var(--dark-soft);
+      border: 1px solid #334155;
       border-radius: 12px;
       padding: 16px;
-      margin-bottom: 16px;
     }
 
-    .voice-header {
+    .mock-label {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--primary-dark);
+      align-items: center;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
+      color: #fdba74;
+      font-weight: 700;
       margin-bottom: 8px;
     }
 
-    .voice-text {
-      font-size: 0.92rem;
-      color: var(--text);
+    .mock-text {
+      font-size: 0.93rem;
+      color: #e2e8f0;
       font-style: italic;
     }
 
-    .arrow-divider {
+    .mock-divider {
       text-align: center;
-      color: var(--primary);
+      font-size: 0.82rem;
       font-weight: 700;
-      font-size: 0.85rem;
-      margin: 10px 0;
+      color: #fdba74;
+      margin: 12px 0;
     }
 
-    .pdf-preview {
-      border: 1px solid var(--border);
+    .pdf-card {
+      background: #ffffff;
+      color: var(--dark);
       border-radius: 12px;
       padding: 18px;
-      background: #FFFFFF;
     }
 
-    .pdf-top {
+    .pdf-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -298,46 +328,47 @@
       font-size: 0.95rem;
     }
 
-    .pdf-tag {
-      background: #E8F7EE;
+    .pdf-badge {
+      background: #dcfce7;
       color: #166534;
       font-size: 0.75rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 6px;
     }
 
     .pdf-row {
       display: flex;
       justify-content: space-between;
-      font-size: 0.88rem;
+      gap: 12px;
+      font-size: 0.86rem;
       padding: 6px 0;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
     .pdf-row strong {
-      color: var(--text);
-      font-weight: 600;
+      color: var(--dark);
+      white-space: nowrap;
     }
 
     .pdf-total {
       display: flex;
       justify-content: space-between;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
       font-weight: 800;
-      font-size: 1rem;
-      color: var(--text);
+      font-size: 0.98rem;
+      color: var(--dark);
     }
 
     /* Sections */
     section {
-      padding: 80px 0;
+      padding: 68px 0;
     }
 
-    .section-alt {
-      background: var(--bg-alt);
+    .section-white {
+      background: #ffffff;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
@@ -345,96 +376,58 @@
     .section-head {
       text-align: center;
       max-width: 660px;
-      margin: 0 auto 52px;
+      margin: 0 auto 44px;
     }
 
     .section-head h2 {
-      font-size: clamp(1.7rem, 3vw, 2.35rem);
-      font-weight: 800;
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      color: var(--dark);
       letter-spacing: -0.02em;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .section-head p {
-      color: var(--text-muted);
+      color: var(--muted);
       font-size: 1.05rem;
     }
 
-    /* Steps */
-    .steps-grid {
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
     }
 
-    .step-card {
-      background: #FFFFFF;
+    .card {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 28px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow);
     }
 
     .step-num {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: var(--primary-soft);
-      color: var(--primary);
+      background: var(--accent-soft);
+      color: var(--accent);
       font-weight: 800;
-      font-size: 1.1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
-
-    .step-card h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .step-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* Features */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .feature-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-    }
-
-    .feature-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 16px;
+      font-size: 1.05rem;
     }
 
-    .feature-card h3 {
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin-bottom: 8px;
+    .card h3 {
+      font-size: 1.12rem;
+      color: var(--dark);
+      margin-bottom: 10px;
     }
 
-    .feature-card p {
-      font-size: 0.94rem;
-      color: var(--text-muted);
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
     }
 
     /* Pricing */
@@ -442,101 +435,104 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 28px;
-      max-width: 880px;
+      max-width: 860px;
       margin: 0 auto;
     }
 
     .price-card {
-      background: #FFFFFF;
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 34px;
+      padding: 34px 30px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       position: relative;
-      box-shadow: var(--shadow-sm);
     }
 
     .price-card.featured {
-      border: 2px solid var(--primary);
-      box-shadow: var(--shadow-md);
+      background: #ffffff;
+      border: 2px solid var(--accent);
+      box-shadow: 0 18px 40px rgba(234, 88, 12, 0.12);
     }
 
-    .popular-badge {
+    .save-tag {
       position: absolute;
       top: -13px;
       right: 24px;
-      background: var(--primary);
-      color: #FFFFFF;
+      background: var(--accent);
+      color: #ffffff;
       font-size: 0.78rem;
       font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
-      letter-spacing: 0.02em;
     }
 
-    .plan-name {
+    .price-title {
       font-size: 1.25rem;
-      font-weight: 800;
-      margin-bottom: 6px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 8px;
     }
 
-    .plan-desc {
-      color: var(--text-muted);
-      font-size: 0.94rem;
+    .price-amount {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.03em;
+      margin: 12px 0 4px;
+    }
+
+    .price-amount span {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .vat-note {
+      font-size: 0.86rem;
+      color: var(--muted);
       margin-bottom: 22px;
     }
 
-    .plan-price {
-      font-size: 2.5rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 6px;
-    }
-
-    .plan-price span {
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    .plan-vat {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-
-    .plan-features {
+    .feature-list {
       list-style: none;
-      margin-bottom: 30px;
-      flex-grow: 1;
+      margin-bottom: 28px;
     }
 
-    .plan-features li {
+    .feature-list li {
+      padding: 8px 0;
+      font-size: 0.96rem;
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-      color: var(--text);
     }
 
     .check {
-      color: var(--primary);
+      color: var(--success);
       font-weight: 800;
-      flex-shrink: 0;
     }
 
-    .pricing-footnote {
+    .portal-box {
       text-align: center;
-      margin-top: 26px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
+      margin-top: 32px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .portal-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 0.95rem;
     }
 
     /* FAQ */
     .faq-list {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -544,15 +540,17 @@
     }
 
     details {
-      background: #FFFFFF;
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
 
     summary {
       font-weight: 700;
       font-size: 1.02rem;
+      color: var(--dark);
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -566,473 +564,1042 @@
     }
 
     summary::after {
-      content: '+';
+      content: "+";
       font-size: 1.35rem;
-      color: var(--primary);
+      color: var(--accent);
       font-weight: 600;
     }
 
     details[open] summary::after {
-      content: '−';
+      content: "−";
     }
 
     details p {
       margin-top: 12px;
-      color: var(--text-muted);
+      color: var(--muted);
       font-size: 0.95rem;
     }
 
-    /* CTA Banner */
-    .cta-box {
-      background: var(--primary);
-      color: #FFFFFF;
-      border-radius: 20px;
-      padding: 48px 36px;
-      text-align: center;
-      box-shadow: 0 16px 36px rgba(217, 93, 57, 0.25);
+    /* Terms & Legal */
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
     }
 
-    .cta-box h2 {
+    .legal-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .legal-card h3 {
+      font-size: 1.05rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .legal-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* App CTA Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 46px 32px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(234, 88, 12, 0.24);
+    }
+
+    .cta-banner h2 {
       font-size: clamp(1.6rem, 3vw, 2.2rem);
-      font-weight: 800;
       margin-bottom: 12px;
     }
 
-    .cta-box p {
+    .cta-banner p {
       max-width: 580px;
-      margin: 0 auto 28px;
-      opacity: 0.94;
+      margin: 0 auto 26px;
+      opacity: 0.95;
       font-size: 1.05rem;
     }
 
     .btn-white {
-      background: #FFFFFF;
-      color: var(--primary-dark);
+      background: #ffffff;
+      color: var(--accent-hover);
       font-weight: 700;
     }
 
     .btn-white:hover {
-      background: var(--primary-soft);
+      background: var(--accent-soft);
       transform: translateY(-1px);
     }
 
     /* Footer */
     footer {
-      background: #182026;
-      color: #CBD5E1;
-      padding: 56px 0 32px;
-      font-size: 0.92rem;
+      background: var(--dark);
+      color: #94a3b8;
+      padding: 52px 0 32px;
+      font-size: 0.9rem;
     }
 
     .footer-grid {
       display: grid;
       grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 40px;
-      padding-bottom: 36px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 36px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #1e293b;
     }
 
     .footer-brand {
-      color: #FFFFFF;
-      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
     }
 
     .footer-col h4 {
-      color: #FFFFFF;
+      color: #ffffff;
       font-size: 0.95rem;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .footer-col ul {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .footer-col a:hover {
-      color: #FFFFFF;
+      color: #ffffff;
     }
 
     .footer-bottom {
-      padding-top: 24px;
+      padding-top: 22px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 12px;
       font-size: 0.85rem;
-      color: #94A3B8;
     }
 
-    /* Responsive */
-    @media (max-width: 920px) {
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal h3 {
+      font-size: 1.25rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--dark);
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 860px) {
       .hero-grid,
-      .steps-grid,
-      .features-grid,
+      .grid-3,
+      .pricing-grid,
+      .legal-grid,
       .footer-grid {
         grid-template-columns: 1fr;
       }
 
-      .pricing-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .nav-links {
+      .hide-mobile {
         display: none;
-        position: absolute;
-        top: 72px;
-        left: 0;
-        right: 0;
-        background: #FFFFFF;
-        flex-direction: column;
-        padding: 20px 24px;
-        border-bottom: 1px solid var(--border);
-        align-items: flex-start;
-        gap: 16px;
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .mobile-menu-btn {
-        display: inline-flex;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
+  <div id="statusBanner" class="status-banner"></div>
+
   <header>
-    <div class="container nav-wrap">
+    <div class="container nav">
       <a href="#" class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
             <path d="M14 14L32 52L50 14H40.5L32 33.5L23.5 14H14Z" fill="white"/>
           </svg>
         </span>
         <span>Vendra</span>
       </a>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="#kuidas-tootab">Kuidas töötab</a>
-        <a href="#voimalused">Võimalused</a>
-        <a href="#hinnad">Hinnad</a>
-        <a href="#kkk">KKK</a>
-        <a href="#kontakt">Kontakt</a>
+      <nav class="nav-links">
+        <a href="#how" data-i18n="nav_how">Kuidas töötab</a>
+        <a href="#features" data-i18n="nav_features">Võimalused</a>
+        <a href="#pricing" data-i18n="nav_pricing">Paketid</a>
+        <a href="#faq" data-i18n="nav_faq">KKK</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="https://play.google.com/store/apps/details?id=ee.citychoice.vendra" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-          Lae alla äpp
-        </a>
-        <button class="mobile-menu-btn" id="menuToggle" aria-label="Ava menüü">
-          ☰
-        </button>
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button class="lang-btn active" data-lang="et">ET</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+        </div>
+        <button class="btn btn-outline btn-sm hide-mobile" onclick="openPortalModal()" data-i18n="nav_portal">Halda tellimust</button>
+        <a href="https://play.google.com/store/apps/details?id=ee.citychoice.vendra" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="nav_app">Lae äpp</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="badge">
-          <span class="badge-dot"></span>
-          AI-tööriist ehitus- ja remondiettevõtetele
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill" data-i18n="hero_pill">AI-põhine tööriist ehitusettevõtetele</div>
+          <h1 data-i18n="hero_title">Hinnapakkumised ehitusobjektilt 30 sekundiga</h1>
+          <p data-i18n="hero_sub">Räägi töömaht ja kogused telefonis sisse eesti, inglise või vene keeles. Vendra sobitab need sinu ettevõtte hinnakirjaga ja koostab kohe korrektse PDF-hinnapakkumise.</p>
+          <div class="hero-cta">
+            <a href="https://play.google.com/store/apps/details?id=ee.citychoice.vendra" target="_blank" rel="noopener" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.609 1.814L13.792 12 3.61 22.186a1.98 1.98 0 0 1-.61-1.432V3.246c0-.553.231-1.064.609-1.432zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1.99 1.99 0 0 1 0 3.45l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/>
+              </svg>
+              <span data-i18n="hero_cta_play">Lae alla Google Playst</span>
+            </a>
+            <a href="#pricing" class="btn btn-outline" data-i18n="hero_cta_primary">Vali pakett →</a>
+          </div>
+          <div class="hero-highlights">
+            <span data-i18n="hero_note_1">✓ Sinu enda hinnakirja põhine</span>
+            <span data-i18n="hero_note_2">✓ Mobiiliäpp ja veeb sünkroonis</span>
+            <span data-i18n="hero_note_3">✓ Kohene PDF-eksport</span>
+          </div>
         </div>
-        <h1>Koosta hinnapakkumine otse objektil — häälega ja minutitega.</h1>
-        <p>
-          Kirjelda töö mahtu telefoni mikrofoni ja Vendra AI koostab sinu ettevõtte hinnakirja põhjal korrektse PDF-hinnapakkumise. Ei mingit hilisõhtust tabelite täitmist.
-        </p>
-        <div class="hero-cta">
-          <a href="https://play.google.com/store/apps/details?id=ee.citychoice.vendra" target="_blank" rel="noopener" class="btn btn-primary">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M3.609 1.814L13.792 12 3.61 22.186a1.98 1.98 0 0 1-.61-1.432V3.246c0-.553.231-1.064.609-1.432zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1.99 1.99 0 0 1 0 3.45l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/>
-            </svg>
+
+        <!-- Visual Voice-to-PDF Example -->
+        <div class="hero-card">
+          <div class="mock-step">
+            <div class="mock-label">
+              <span data-i18n="mock_1_lbl">🎙️ Häälsõnum objektil</span>
+              <span>0:14</span>
+            </div>
+            <div class="mock-text" data-i18n="mock_1_txt">„Kipsseina ehitus 45 ruutmeetrit, pahteldus ja värvimine kaks kihti, lisaks 18 meetrit põrandaliistu.“</div>
+          </div>
+
+          <div class="mock-divider" data-i18n="mock_arrow">↓ Vendra AI arvutab sinu hinnakirja alusel</div>
+
+          <div class="pdf-card">
+            <div class="pdf-header">
+              <div class="pdf-title" data-i18n="pdf_title">Hinnapakkumine #2026-048</div>
+              <span class="pdf-badge" data-i18n="pdf_badge">PDF valmis</span>
+            </div>
+            <div class="pdf-row">
+              <span data-i18n="pdf_row_1">Kipsseina ehitus ja viimistlus (45 m²)</span>
+              <strong>1 260,00 €</strong>
+            </div>
+            <div class="pdf-row">
+              <span data-i18n="pdf_row_2">Põrandaliistude paigaldus (18 jm)</span>
+              <strong>144,00 €</strong>
+            </div>
+            <div class="pdf-total">
+              <span data-i18n="pdf_total">Kokku (km-ta)</span>
+              <span>1 404,00 €</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="how_title">Kuidas Vendra säästab tunde kontoritööd?</h2>
+          <p data-i18n="how_sub">Unusta õhtused Exceli tabelid ja märkmikust ümberkirjutamine.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3 data-i18n="step1_title">Laadi üles oma hinnakiri</h3>
+            <p data-i18n="step1_desc">Lisa ettevõtte tööde ja materjalide hinnakiri (Excel või CSV). Vendra kasutab alati sinu enda hindu.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3 data-i18n="step2_title">Räägi tööd sisse</h3>
+            <p data-i18n="step2_desc">Salvesta objektil lühike häälsõnum eesti, inglise või vene keeles — tehisintellekt mõistab ehitustermineid ja koguseid.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3 data-i18n="step3_title">Saada valmis PDF</h3>
+            <p data-i18n="step3_desc">Kontrolli read üle, vajuta kinnita ja saada korrektne PDF-hinnapakkumine kliendile otse telefonist.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section-white">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="feat_sec_title">Loodud praktiliseks tööks ehitusvaldkonnas</h2>
+          <p data-i18n="feat_sec_sub">Kõik vajalik, et pakkumised valmiksid kiiremini ja ükski tehtud töö ei jääks arvestamata.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-num">🎙️</div>
+            <h3 data-i18n="f1_title">Häälest hinnapakkumiseks</h3>
+            <p data-i18n="f1_desc">Salvesta info kohe objektil, kui detailid on värskelt meeles. Väldid hilisemat meenutamist ja paberilipikute otsimist.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">📋</div>
+            <h3 data-i18n="f2_title">Ettevõtte oma hinnakiri</h3>
+            <p data-i18n="f2_desc">AI koostab pakkumised täpselt sinu ettevõtte ühikuhindade alusel, mitte suvaliste turu keskmiste järgi.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">📱</div>
+            <h3 data-i18n="f3_title">Androidi äpp ja veeb koos</h3>
+            <p data-i18n="f3_desc">Alusta objektil Google Play mobiiliäpis ning halda dokumente ja hinnakirju hiljem mugavalt arvutis.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">🌍</div>
+            <h3 data-i18n="f4_title">Kolm töökeelt</h3>
+            <p data-i18n="f4_desc">Täpne hääletuvastus ja ehitusterminite mõistmine eesti, inglise ja vene keeles.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">✅</div>
+            <h3 data-i18n="f5_title">Sinu kontroll igal sammul</h3>
+            <p data-i18n="f5_desc">AI teeb eeltöö ära, kuid lõplik sõna on sinul — saad iga rea, koguse ja hinna enne PDF-i saatmist üle vaadata.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">🔒</div>
+            <h3 data-i18n="f6_title">Turvaline ligipääs ja arveldus</h3>
+            <p data-i18n="f6_desc">Kiire sisselogimine e-posti kinnitusega ning läbipaistev arveldus koos iseteenindusportaaliga.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="price_title">Selged B2B paketid</h2>
+          <p data-i18n="price_sub">Alusta kuupaketiga või säästa aastapaketiga. Tellimuse saad igal ajal ühe klõpsuga tühistada.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Monthly -->
+          <div class="price-card">
+            <div>
+              <div class="price-title" data-i18n="plan_m_name">Vendra Starter</div>
+              <div class="price-amount">49 € <span data-i18n="per_month">/ kuu</span></div>
+              <div class="vat-note" data-i18n="vat_note">+ käibemaks 24% (KMKR ettevõtetele pöördmaksustamine EL-is)</div>
+              <ul class="feature-list">
+                <li><span class="check">✓</span> <span data-i18n="feat_1">Kuni 25 AI-põhist hinnapakkumist kuus</span></li>
+                <li><span class="check">✓</span> <span data-i18n="feat_2">Oma ettevõtte hinnakirja üleslaadimine</span></li>
+                <li><span class="check">✓</span> <span data-i18n="feat_3">Hääletuvastus eesti, inglise ja vene keeles</span></li>
+                <li><span class="check">✓</span> <span data-i18n="feat_4">Ettevõtte rekvisiidid ja logo PDF-il</span></li>
+                <li><span class="check">✓</span> <span data-i18n="feat_5">Ilma pikaajalise lepinguta — tühista igal ajal</span></li>
+              </ul>
+            </div>
+            <button class="btn btn-outline" style="width:100%;" onclick="openCheckoutModal('starter')" data-i18n="btn_starter">Vali kuupakett (49 € + KM)</button>
+          </div>
+
+          <!-- Yearly -->
+          <div class="price-card featured">
+            <div class="save-tag" data-i18n="save_tag">2 kuud tasuta (säästad 98 €)</div>
+            <div>
+              <div class="price-title" data-i18n="plan_y_name">Vendra Aastapakett</div>
+              <div class="price-amount">490 € <span data-i18n="per_year">/ aasta</span></div>
+              <div class="vat-note" data-i18n="vat_note">+ käibemaks 24% (KMKR ettevõtetele pöördmaksustamine EL-is)</div>
+              <ul class="feature-list">
+                <li><span class="check">✓</span> <span data-i18n="feat_1">Kuni 25 AI-põhist hinnapakkumist kuus</span></li>
+                <li><span class="check">✓</span> <span data-i18n="feat_2">Oma ettevõtte hinnakirja üleslaadimine</span></li>
+                <li><span class="check">✓</span> <span data-i18n="feat_3">Hääletuvastus eesti, inglise ja vene keeles</span></li>
+                <li><span class="check">✓</span> <span data-i18n="feat_y1">Hinnakirja seadistamise esmane tugi</span></li>
+                <li><span class="check">✓</span> <span data-i18n="feat_y2">Eelisjärjekorras klienditugi</span></li>
+              </ul>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="openCheckoutModal('yearly')" data-i18n="btn_yearly">Vali aastapakett (490 € + KM)</button>
+          </div>
+        </div>
+
+        <div class="portal-box">
+          <span data-i18n="portal_prompt">Sul on juba aktiivne tellimus?</span>
+          <button class="portal-link" onclick="openPortalModal()" data-i18n="portal_link">Ava kliendiportaal arvete ja tellimuse haldamiseks</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-white">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="faq_title">Korduma kippuvad küsimused</h2>
+          <p data-i18n="faq_sub">Kiired vastused Vendra kasutamise ja tellimuse kohta.</p>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary data-i18n="q1">Kuidas Vendra teab, milliseid hindu pakkumises kasutada?</summary>
+            <p data-i18n="a1">Saad üles laadida oma ettevõtte hinnakirja (Excel või CSV). Kui kirjeldad häälega tehtavaid töid, otsib AI vastavad read ja ühikuhinnad sinu enda hinnakirjast.</p>
+          </details>
+
+          <details>
+            <summary data-i18n="q2">Kas saan pakkumist enne kliendile saatmist muuta?</summary>
+            <p data-i18n="a2">Jah, alati. AI koostab esmase pakkumise mustandi, mille saad enne PDF-i lõplikku kinnitamist ja saatmist üle vaadata ning vajadusel täiendada.</p>
+          </details>
+
+          <details>
+            <summary data-i18n="q3">Kust ma saan mobiiliäpi alla laadida?</summary>
+            <p data-i18n="a3">Vendra Androidi rakendus on saadaval ametlikult Google Play poes. Saad selle alla laadida otse selle lehe nuppudelt.</p>
+          </details>
+
+          <details>
+            <summary data-i18n="q4">Kuidas saan oma tellimust muuta või tühistada?</summary>
+            <p data-i18n="a4">Tellimuse haldamine ja arvete allalaadimine toimub mugavalt kliendiportaalis. Abi saamiseks võid alati kirjutada ka aadressil tugi@vendra.ee.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terms & Cancellation Info -->
+    <section id="terms">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="terms_title">Tellimistingimused ja klienditugi</h2>
+          <p data-i18n="terms_sub">Läbipaistvad B2B tingimused ettevõtetele.</p>
+        </div>
+
+        <div class="legal-grid">
+          <div class="legal-card">
+            <h3 data-i18n="term1_h">Arveldamine ja tühistamine</h3>
+            <p data-i18n="term1_p">Tellimus toimib ettemaksupõhise kuu- või aastatellimusena läbi Stripe makselahenduse. Tellimust saab igal ajal tühistada kliendiportaalis; teenus jääb aktiivseks kuni tasutud arveldusperioodi lõpuni.</p>
+          </div>
+          <div class="legal-card">
+            <h3 data-i18n="term2_h">Andmekaitse ja klienditugi</h3>
+            <p data-i18n="term2_p">Ettevõtte hinnakirju ja pakkumiste andmeid kasutatakse üksnes sinu konto hinnapakkumiste koostamiseks. Küsimuste korral kirjuta aadressil tugi@vendra.ee — vastame tööpäeviti 24 tunni jooksul.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom App Download CTA -->
+    <section style="padding-top: 0;">
+      <div class="container">
+        <div class="cta-banner">
+          <h2 data-i18n="cta_title">Valmis pakkumisi kiiremini koostama?</h2>
+          <p data-i18n="cta_sub">Lae Vendra äpp alla Google Play poest ja koosta esimene häälpõhine hinnapakkumine otse objektil.</p>
+          <a href="https://play.google.com/store/apps/details?id=ee.citychoice.vendra" target="_blank" rel="noopener" class="btn btn-white" data-i18n="cta_btn">
             Lae alla Google Playst
           </a>
-          <a href="#hinnad" class="btn btn-secondary">Vaata pakette</a>
-        </div>
-        <div class="hero-note">
-          <span>✓ Sinu enda hinnakirja põhine</span>
-          <span>✓ Kohene PDF-eksport</span>
-          <span>✓ Mobiiliäpp ja veeb sünkroonis</span>
         </div>
       </div>
+    </section>
+  </main>
 
-      <!-- Visual Example -->
-      <div class="demo-card" aria-label="Näide häälest PDF-pakkumiseks">
-        <div class="voice-box">
-          <div class="voice-header">
-            <span>🎙️ Häälmärge objektil</span>
-            <span>0:14</span>
-          </div>
-          <div class="voice-text">
-            „Elutoa seinte pahteldamine ja kahekordne värvimine 42 ruutmeetrit, lisaks põrandaliistude paigaldus 28 jooksvat meetrit.“
-          </div>
-        </div>
-
-        <div class="arrow-divider">↓ Vendra AI seob sinu hinnakirjaga</div>
-
-        <div class="pdf-preview">
-          <div class="pdf-top">
-            <div class="pdf-title">Hinnapakkumine #2026-048</div>
-            <span class="pdf-tag">PDF valmis</span>
-          </div>
-          <div class="pdf-row">
-            <span>Seinte pahteldus ja värvimine (42 m²)</span>
-            <strong>1 008,00 €</strong>
-          </div>
-          <div class="pdf-row">
-            <span>Põrandaliistude paigaldus (28 jm)</span>
-            <strong>224,00 €</strong>
-          </div>
-          <div class="pdf-total">
-            <span>Kokku (km-ta)</span>
-            <span>1 232,00 €</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How It Works -->
-  <section id="kuidas-tootab">
-    <div class="container">
-      <div class="section-head">
-        <h2>Kuidas Vendra töötab?</h2>
-        <p>Kolm lihtsat sammu objektil räägitud infost kliendile saadetava PDF-pakkumiseni.</p>
-      </div>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">1</div>
-          <h3>Lae üles oma hinnakiri</h3>
-          <p>Lisa oma ettevõtte tööde ja materjalide hinnakiri. AI kasutab arvutamisel täpselt sinu ühikuid ja hindu, mitte suvalisi keskmisi.</p>
-        </div>
-
-        <div class="step-card">
-          <div class="step-num">2</div>
-          <h3>Räägi töö maht sisse</h3>
-          <p>Kirjelda objektil vabas vormis, mida on vaja teha ja millised on mahud. Vendra tuvastab tööd ja kogused sinu kõnest automaatselt.</p>
-        </div>
-
-        <div class="step-card">
-          <div class="step-num">3</div>
-          <h3>Kontrolli ja saada PDF</h3>
-          <p>Vaata koostatud read üle, täienda vajadusel ning lae alla või saada kliendile esinduslik PDF-hinnapakkumine.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Features -->
-  <section id="voimalused" class="section-alt">
-    <div class="container">
-      <div class="section-head">
-        <h2>Loodud praktiliseks tööks ehitusvaldkonnas</h2>
-        <p>Kõik vajalik, et pakkumised valmiksid kiiremini ja ükski tehtud töö ei jääks arvestamata.</p>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">🎙️</div>
-          <h3>Häälest hinnapakkumiseks</h3>
-          <p>Salvesta info kohe objektil, kui detailid on värskelt meeles. Väldid hilisemat meenutamist ja paberilipikute otsimist.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">📋</div>
-          <h3>Ettevõtte oma hinnakiri</h3>
-          <p>Halda oma hinnakirju mugavalt veebitöölaual. AI koostab pakkumised just sinu ettevõtte hinnastuse alusel.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">💻</div>
-          <h3>Mobiil ja veeb sünkroonis</h3>
-          <p>Alusta objektil Androidi äpis ning halda dokumente, pakkumisi ja arveid hiljem mugavalt arvutis.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">👥</div>
-          <h3>Meeskonnavaade</h3>
-          <p>Business-paketis koonduvad kogu meeskonna pakkumised ja arved ühte ühisesse ettevõtte vaatesse.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">✅</div>
-          <h3>Sinu kontroll igal sammul</h3>
-          <p>AI teeb eeltöö ära, kuid lõplik sõna on sinul — saad iga rea, koguse ja hinna enne saatmist üle vaadata.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">🔒</div>
-          <h3>Turvaline ligipääs ja arveldus</h3>
-          <p>Kiire sisselogimine e-posti kinnitusega ning läbipaistev kuupõhine tellimus iseteenindusportaaliga.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing -->
-  <section id="hinnad">
-    <div class="container">
-      <div class="section-head">
-        <h2>Selged ja läbipaistvad paketid</h2>
-        <p>Vali pakett vastavalt oma ettevõtte suurusele ja igakuisele pakkumiste mahule.</p>
-      </div>
-
-      <div class="pricing-grid">
-        <!-- Starter -->
-        <div class="price-card">
-          <div class="plan-name">Starter</div>
-          <div class="plan-desc">Ideaalne üksi tegutsevale meistrile või väikeettevõttele.</div>
-          <div class="plan-price">49 € <span>/ kuu</span></div>
-          <div class="plan-vat">+ käibemaks</div>
-
-          <ul class="plan-features">
-            <li><span class="check">✓</span> 1 kasutaja</li>
-            <li><span class="check">✓</span> Kuni 25 AI-hinnapakkumist kuus</li>
-            <li><span class="check">✓</span> Ligipääs veebitöölauale (dokumendid, arved ja hinnakirjad)</li>
-            <li><span class="check">✓</span> Mobiiliäpp ja veeb sünkroonis</li>
-            <li><span class="check">✓</span> Korrektne PDF-hinnapakkumiste eksport</li>
-          </ul>
-
-          <a href="https://play.google.com/store/apps/details?id=ee.citychoice.vendra" target="_blank" rel="noopener" class="btn btn-secondary">
-            Alusta Google Play äpis
-          </a>
-        </div>
-
-        <!-- Business -->
-        <div class="price-card featured">
-          <span class="popular-badge">Meeskonnale</span>
-          <div class="plan-name">Business</div>
-          <div class="plan-desc">Kasvavale ehitus- ja remondiettevõttele koos tiimivaatega.</div>
-          <div class="plan-price">99 € <span>/ kuu</span></div>
-          <div class="plan-vat">+ käibemaks</div>
-
-          <ul class="plan-features">
-            <li><span class="check">✓</span> Kuni 5 kasutajat</li>
-            <li><span class="check">✓</span> Kuni 100 AI-hinnapakkumist kuus</li>
-            <li><span class="check">✓</span> Ühine meeskonnavaade (kõik tiimi pakkumised ja arved ühes kohas)</li>
-            <li><span class="check">✓</span> Kõik Starter paketi võimalused</li>
-            <li><span class="check">✓</span> Prioriteetne klienditugi</li>
-          </ul>
-
-          <a href="https://play.google.com/store/apps/details?id=ee.citychoice.vendra" target="_blank" rel="noopener" class="btn btn-primary">
-            Vali Business ja lae äpp
-          </a>
-        </div>
-      </div>
-
-      <p class="pricing-footnote">
-        Tellimust ja arveid saad igal ajal hallata kliendiportaalis. Küsimuste korral kirjuta <a href="mailto:info@vendra.ee" style="text-decoration: underline;">info@vendra.ee</a>.
-      </p>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="kkk" class="section-alt">
-    <div class="container">
-      <div class="section-head">
-        <h2>Korduma kippuvad küsimused</h2>
-      </div>
-
-      <div class="faq-list">
-        <details>
-          <summary>Kuidas Vendra teab, milliseid hindu pakkumises kasutada?</summary>
-          <p>Saad üles laadida oma ettevõtte hinnakirja. Kui kirjeldad häälega tehtavaid töid, otsib AI vastavad read ja ühikuhinnad sinu enda hinnakirjast.</p>
-        </details>
-
-        <details>
-          <summary>Kas saan pakkumist enne kliendile saatmist muuta?</summary>
-          <p>Jah, alati. AI koostab esmase pakkumise mustandi, mille saad enne PDF-i lõplikku kinnitamist ja saatmist üle vaadata ning vajadusel täiendada.</p>
-        </details>
-
-        <details>
-          <summary>Kas saan Vendrat kasutada nii telefonis kui ka arvutis?</summary>
-          <p>Jah. Objektil on kõige mugavam kasutada Androidi mobiiliäppi ning kontoris saad hallata hinnakirju, dokumente ja arveid veebitöölaual.</p>
-        </details>
-
-        <details>
-          <summary>Kuidas saan oma tellimust muuta või tühistada?</summary>
-          <p>Tellimuse haldamine ja arvete allalaadimine toimub mugavalt kliendiportaalis. Abi saamiseks võid alati kirjutada ka aadressil tugi@vendra.ee.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- Bottom CTA -->
-  <section>
-    <div class="container">
-      <div class="cta-box">
-        <h2>Valmis pakkumisi kiiremini koostama?</h2>
-        <p>Lae Vendra äpp alla Google Play poest ja tee esimene häälpõhine hinnapakkumine juba täna.</p>
-        <a href="https://play.google.com/store/apps/details?id=ee.citychoice.vendra" target="_blank" rel="noopener" class="btn btn-white">
-          Lae alla Google Playst
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer id="kontakt">
+  <footer>
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="#" class="brand footer-brand">
-            <span class="brand-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+          <div class="footer-brand">
+            <span class="brand-badge" style="width:30px;height:30px;" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
                 <path d="M14 14L32 52L50 14H40.5L32 33.5L23.5 14H14Z" fill="white"/>
               </svg>
             </span>
-            <span>Vendra</span>
-          </a>
-          <p style="max-width: 360px; color: #94A3B8;">
-            AI-assistent ehitus- ja remondiettevõtetele. Muuda häälmärkmed kiiresti ja täpselt PDF-hinnapakkumisteks.
-          </p>
+            <span>Vendra — CityChoice OÜ</span>
+          </div>
+          <p data-i18n="footer_desc" style="max-width: 360px;">AI-assistent ehitus- ja remondiettevõtetele. Muuda häälmärkmed kiiresti ja täpselt PDF-hinnapakkumisteks.</p>
         </div>
 
         <div class="footer-col">
-          <h4>Kontakt</h4>
+          <h4 data-i18n="footer_col_contact">Kontakt</h4>
           <ul>
-            <li>Üldinfo: <a href="mailto:info@vendra.ee">info@vendra.ee</a></li>
-            <li>Klienditugi: <a href="mailto:tugi@vendra.ee">tugi@vendra.ee</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=ee.citychoice.vendra" target="_blank" rel="noopener">Vendra Google Play poes</a></li>
+            <li><a href="mailto:info@vendra.ee">info@vendra.ee</a></li>
+            <li><a href="mailto:tugi@vendra.ee">tugi@vendra.ee</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=ee.citychoice.vendra" target="_blank" rel="noopener" data-i18n="footer_play">Vendra Google Play poes</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Teave</h4>
+          <h4 data-i18n="footer_col_links">Teave</h4>
           <ul>
-            <li><a href="#kuidas-tootab">Kuidas töötab</a></li>
-            <li><a href="#hinnad">Hinnapaketid</a></li>
-            <li><a href="https://vendra.ee/tingimused">Kasutustingimused</a></li>
+            <li><a href="https://citychoice.ee" target="_blank" rel="noopener">CityChoice OÜ</a></li>
+            <li><a href="https://citychoice.ee/privaatsuspoliitika/" target="_blank" rel="noopener" data-i18n="footer_privacy">Privaatsuspoliitika</a></li>
+            <li><a href="#terms" data-i18n="footer_terms">Tellimistingimused</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 CityChoice OÜ. Kõik õigused kaitstud.</span>
+        <span data-i18n="footer_copy">© 2026 CityChoice OÜ • Eesti • info@vendra.ee</span>
         <span>vendra.ee</span>
       </div>
     </div>
   </footer>
 
-  <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
+  <!-- Checkout / Portal Modal -->
+  <div id="actionModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <h3 id="modalTitle">Alusta tellimust</h3>
+      <p id="modalDesc">Sisesta ettevõtte e-posti aadress, kuhu saadetakse arve ja ligipääs.</p>
+      <div class="input-group">
+        <label for="customerEmail" data-i18n="modal_email_lbl">Ettevõtte e-post</label>
+        <input type="email" id="customerEmail" placeholder="nimi@ettevote.ee" required />
+      </div>
+      <div id="modalError" class="error-msg"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" onclick="closeModal()" data-i18n="modal_cancel">Loobu</button>
+        <button id="modalSubmitBtn" class="btn btn-primary btn-sm" onclick="submitModalAction()" data-i18n="modal_continue">Jätka Stripe'is →</button>
+      </div>
+    </div>
+  </div>
 
-    menuToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
+  <script>
+    const API_BASE_URL = "https://build-voice-ai-backend.onrender.com";
+    let currentLang = localStorage.getItem("vendra_lang") || "et";
+    let modalMode = "checkout";
+    let selectedPlan = "starter";
+    let currentAbortController = null;
+
+    const translations = {
+      et: {
+        nav_how: "Kuidas töötab",
+        nav_features: "Võimalused",
+        nav_pricing: "Paketid",
+        nav_faq: "KKK",
+        nav_portal: "Halda tellimust",
+        nav_app: "Lae äpp",
+        hero_pill: "AI-põhine tööriist ehitusettevõtetele",
+        hero_title: "Hinnapakkumised ehitusobjektilt 30 sekundiga",
+        hero_sub: "Räägi töömaht ja kogused telefonis sisse eesti, inglise või vene keeles. Vendra sobitab need sinu ettevõtte hinnakirjaga ja koostab kohe korrektse PDF-hinnapakkumise.",
+        hero_cta_play: "Lae alla Google Playst",
+        hero_cta_primary: "Vali pakett →",
+        hero_note_1: "✓ Sinu enda hinnakirja põhine",
+        hero_note_2: "✓ Mobiiliäpp ja veeb sünkroonis",
+        hero_note_3: "✓ Kohene PDF-eksport",
+        mock_1_lbl: "🎙️ Häälsõnum objektil",
+        mock_1_txt: "„Kipsseina ehitus 45 ruutmeetrit, pahteldus ja värvimine kaks kihti, lisaks 18 meetrit põrandaliistu.“",
+        mock_arrow: "↓ Vendra AI arvutab sinu hinnakirja alusel",
+        pdf_title: "Hinnapakkumine #2026-048",
+        pdf_badge: "PDF valmis",
+        pdf_row_1: "Kipsseina ehitus ja viimistlus (45 m²)",
+        pdf_row_2: "Põrandaliistude paigaldus (18 jm)",
+        pdf_total: "Kokku (km-ta)",
+        how_title: "Kuidas Vendra säästab tunde kontoritööd?",
+        how_sub: "Unusta õhtused Exceli tabelid ja märkmikust ümberkirjutamine.",
+        step1_title: "Laadi üles oma hinnakiri",
+        step1_desc: "Lisa ettevõtte tööde ja materjalide hinnakiri (Excel või CSV). Vendra kasutab alati sinu enda hindu.",
+        step2_title: "Räägi tööd sisse",
+        step2_desc: "Salvesta objektil lühike häälsõnum eesti, inglise või vene keeles — tehisintellekt mõistab ehitustermineid ja koguseid.",
+        step3_title: "Saada valmis PDF",
+        step3_desc: "Kontrolli read üle, vajuta kinnita ja saada korrektne PDF-hinnapakkumine kliendile otse telefonist.",
+        feat_sec_title: "Loodud praktiliseks tööks ehitusvaldkonnas",
+        feat_sec_sub: "Kõik vajalik, et pakkumised valmiksid kiiremini ja ükski tehtud töö ei jääks arvestamata.",
+        f1_title: "Häälest hinnapakkumiseks",
+        f1_desc: "Salvesta info kohe objektil, kui detailid on värskelt meeles. Väldid hilisemat meenutamist ja paberilipikute otsimist.",
+        f2_title: "Ettevõtte oma hinnakiri",
+        f2_desc: "AI koostab pakkumised täpselt sinu ettevõtte ühikuhindade alusel, mitte suvaliste turu keskmiste järgi.",
+        f3_title: "Androidi äpp ja veeb koos",
+        f3_desc: "Alusta objektil Google Play mobiiliäpis ning halda dokumente ja hinnakirju hiljem mugavalt arvutis.",
+        f4_title: "Kolm töökeelt",
+        f4_desc: "Täpne hääletuvastus ja ehitusterminite mõistmine eesti, inglise ja vene keeles.",
+        f5_title: "Sinu kontroll igal sammul",
+        f5_desc: "AI teeb eeltöö ära, kuid lõplik sõna on sinul — saad iga rea, koguse ja hinna enne PDF-i saatmist üle vaadata.",
+        f6_title: "Turvaline ligipääs ja arveldus",
+        f6_desc: "Kiire sisselogimine e-posti kinnitusega ning läbipaistev arveldus koos iseteenindusportaaliga.",
+        price_title: "Selged B2B paketid",
+        price_sub: "Alusta kuupaketiga või säästa aastapaketiga. Tellimuse saad igal ajal ühe klõpsuga tühistada.",
+        plan_m_name: "Vendra Starter",
+        plan_y_name: "Vendra Aastapakett",
+        per_month: "/ kuu",
+        per_year: "/ aasta",
+        vat_note: "+ käibemaks 24% (KMKR ettevõtetele pöördmaksustamine EL-is)",
+        save_tag: "2 kuud tasuta (säästad 98 €)",
+        feat_1: "Kuni 25 AI-põhist hinnapakkumist kuus",
+        feat_2: "Oma ettevõtte hinnakirja üleslaadimine",
+        feat_3: "Hääletuvastus eesti, inglise ja vene keeles",
+        feat_4: "Ettevõtte rekvisiidid ja logo PDF-il",
+        feat_5: "Ilma pikaajalise lepinguta — tühista igal ajal",
+        feat_y1: "Hinnakirja seadistamise esmane tugi",
+        feat_y2: "Eelisjärjekorras klienditugi",
+        btn_starter: "Vali kuupakett (49 € + KM)",
+        btn_yearly: "Vali aastapakett (490 € + KM)",
+        portal_prompt: "Sul on juba aktiivne tellimus?",
+        portal_link: "Ava kliendiportaal arvete ja tellimuse haldamiseks",
+        faq_title: "Korduma kippuvad küsimused",
+        faq_sub: "Kiired vastused Vendra kasutamise ja tellimuse kohta.",
+        q1: "Kuidas Vendra teab, milliseid hindu pakkumises kasutada?",
+        a1: "Saad üles laadida oma ettevõtte hinnakirja (Excel või CSV). Kui kirjeldad häälega tehtavaid töid, otsib AI vastavad read ja ühikuhinnad sinu enda hinnakirjast.",
+        q2: "Kas saan pakkumist enne kliendile saatmist muuta?",
+        a2: "Jah, alati. AI koostab esmase pakkumise mustandi, mille saad enne PDF-i lõplikku kinnitamist ja saatmist üle vaadata ning vajadusel täiendada.",
+        q3: "Kust ma saan mobiiliäpi alla laadida?",
+        a3: "Vendra Androidi rakendus on saadaval ametlikult Google Play poes. Saad selle alla laadida otse selle lehe nuppudelt.",
+        q4: "Kuidas saan oma tellimust muuta või tühistada?",
+        a4: "Tellimuse haldamine ja arvete allalaadimine toimub mugavalt kliendiportaalis. Abi saamiseks võid alati kirjutada ka aadressil tugi@vendra.ee.",
+        terms_title: "Tellimistingimused ja klienditugi",
+        terms_sub: "Läbipaistvad B2B tingimused ettevõtetele.",
+        term1_h: "Arveldamine ja tühistamine",
+        term1_p: "Tellimus toimib ettemaksupõhise kuu- või aastatellimusena läbi Stripe makselahenduse. Tellimust saab igal ajal tühistada kliendiportaalis; teenus jääb aktiivseks kuni tasutud arveldusperioodi lõpuni.",
+        term2_h: "Andmekaitse ja klienditugi",
+        term2_p: "Ettevõtte hinnakirju ja pakkumiste andmeid kasutatakse üksnes sinu konto hinnapakkumiste koostamiseks. Küsimuste korral kirjuta aadressil tugi@vendra.ee — vastame tööpäeviti 24 tunni jooksul.",
+        cta_title: "Valmis pakkumisi kiiremini koostama?",
+        cta_sub: "Lae Vendra äpp alla Google Play poest ja koosta esimene häälpõhine hinnapakkumine otse objektil.",
+        cta_btn: "Lae alla Google Playst",
+        footer_desc: "AI-assistent ehitus- ja remondiettevõtetele. Muuda häälmärkmed kiiresti ja täpselt PDF-hinnapakkumisteks.",
+        footer_col_contact: "Kontakt",
+        footer_col_links: "Teave",
+        footer_play: "Vendra Google Play poes",
+        footer_privacy: "Privaatsuspoliitika",
+        footer_terms: "Tellimistingimused",
+        footer_copy: "© 2026 CityChoice OÜ • Eesti • info@vendra.ee",
+        modal_email_lbl: "Ettevõtte e-post",
+        modal_cancel: "Loobu",
+        modal_continue: "Jätka Stripe'is →",
+        modal_checkout_title: "Vendra tellimuse vormistamine",
+        modal_checkout_desc: "Sisesta ettevõtte e-posti aadress, kuhu saadetakse arve ja konto ligipääs.",
+        modal_portal_title: "Kliendiportaali avamine",
+        modal_portal_desc: "Sisesta tellimusega seotud e-posti aadress, et hallata paketti, maksekaarti või arveid.",
+        err_email: "Palun sisesta korrektne e-posti aadress.",
+        err_server: "Ühendus serveriga võtab hetke (server ärkab). Palun proovi 10 sekundi pärast uuesti.",
+        banner_success: "Makse õnnestus! Sinu Vendra tellimus on aktiveeritud.",
+        banner_canceled: "Makse katkestati. Saad igal ajal uuesti sobiva paketi valida."
+      },
+      en: {
+        nav_how: "How it works",
+        nav_features: "Features",
+        nav_pricing: "Pricing",
+        nav_faq: "FAQ",
+        nav_portal: "Manage subscription",
+        nav_app: "Get App",
+        hero_pill: "AI-Powered Tool for Construction Companies",
+        hero_title: "Construction Price Quotes from Site in 30 Seconds",
+        hero_sub: "Speak the scope of work and quantities into your phone in Estonian, English, or Russian. Vendra matches your company price list and generates a ready-to-send PDF quote instantly.",
+        hero_cta_play: "Get it on Google Play",
+        hero_cta_primary: "Choose a Plan →",
+        hero_note_1: "✓ Based on your own price list",
+        hero_note_2: "✓ Mobile app & web synced",
+        hero_note_3: "✓ Instant PDF export",
+        mock_1_lbl: "🎙️ Voice note on site",
+        mock_1_txt: "“Drywall installation 45 square meters, plastering and two coats of paint, plus 18 meters of skirting boards.”",
+        mock_arrow: "↓ Vendra AI calculates from your price list",
+        pdf_title: "Price Quote #2026-048",
+        pdf_badge: "PDF Ready",
+        pdf_row_1: "Drywall installation & finishing (45 m²)",
+        pdf_row_2: "Skirting board installation (18 m)",
+        pdf_total: "Total (excl. VAT)",
+        how_title: "How Vendra Saves Hours of Office Work",
+        how_sub: "Eliminate late-night spreadsheets and manual price lookups.",
+        step1_title: "Upload your price list",
+        step1_desc: "Import your company labor and material price list (Excel or CSV). Vendra always uses your exact rates.",
+        step2_title: "Record a voice note",
+        step2_desc: "Speak the work details on site in Estonian, English, or Russian — AI understands construction terms and quantities.",
+        step3_title: "Send the PDF quote",
+        step3_desc: "Review the line items, confirm, and send a clean PDF quotation to your client directly from your phone.",
+        feat_sec_title: "Built for Real Construction Workflows",
+        feat_sec_sub: "Everything you need to send quotes faster and ensure no billable work is missed.",
+        f1_title: "Voice to Price Quote",
+        f1_desc: "Capture job details while still on site so nothing is forgotten or lost on paper scraps.",
+        f2_title: "Your Company Price List",
+        f2_desc: "AI builds quotations using your exact unit prices rather than generic market averages.",
+        f3_title: "Android App & Web Sync",
+        f3_desc: "Start on site with the Google Play app and manage price lists and documents comfortably on desktop.",
+        f4_title: "Three Working Languages",
+        f4_desc: "Accurate speech recognition and construction terminology in Estonian, English, and Russian.",
+        f5_title: "Full Control Before Sending",
+        f5_desc: "AI prepares the draft, and you review and adjust every line item, quantity, and price before sending.",
+        f6_title: "Secure Access & Billing",
+        f6_desc: "Fast email-verified login and transparent billing with a self-service Customer Portal.",
+        price_title: "Simple B2B Pricing",
+        price_sub: "Start monthly or save with an annual plan. Cancel anytime with one click.",
+        plan_m_name: "Vendra Starter",
+        plan_y_name: "Vendra Annual",
+        per_month: "/ month",
+        per_year: "/ year",
+        vat_note: "+ 24% VAT (0% reverse charge for valid EU VAT-registered businesses)",
+        save_tag: "2 months free (save €98)",
+        feat_1: "Up to 25 AI quotes per month",
+        feat_2: "Custom company price list upload",
+        feat_3: "Voice recognition in Estonian, English & Russian",
+        feat_4: "Company details and logo on PDF quotes",
+        feat_5: "No long-term lock-in — cancel anytime",
+        feat_y1: "Initial price list setup assistance",
+        feat_y2: "Priority customer support",
+        btn_starter: "Start Monthly (€49 + VAT)",
+        btn_yearly: "Choose Annual (€490 + VAT)",
+        portal_prompt: "Already have an active subscription?",
+        portal_link: "Open Customer Portal to manage billing & invoices",
+        faq_title: "Frequently Asked Questions",
+        faq_sub: "Quick answers about using Vendra and managing your subscription.",
+        q1: "How does Vendra know which prices to use?",
+        a1: "You upload your own company price list (Excel or CSV). When you describe the work by voice, AI matches the tasks and unit prices directly from your file.",
+        q2: "Can I edit a quote before sending it to the client?",
+        a2: "Yes, always. AI generates a draft quote that you can review, edit, and confirm before exporting the final PDF.",
+        q3: "Where can I download the mobile app?",
+        a3: "The Vendra Android app is officially available on Google Play. You can download it directly via the buttons on this page.",
+        q4: "How do I change or cancel my subscription?",
+        a4: "You can manage your subscription and download invoices anytime in the Customer Portal, or contact tugi@vendra.ee for assistance.",
+        terms_title: "Subscription Terms & Support",
+        terms_sub: "Transparent B2B terms for construction businesses.",
+        term1_h: "Billing & Cancellation",
+        term1_p: "Subscriptions are billed in advance on a monthly or annual cycle via Stripe. You can cancel anytime through the Customer Portal; access remains active until the end of the paid billing period.",
+        term2_h: "Data Privacy & Support",
+        term2_p: "Your company price lists and quote data are used solely to generate your quotations. For assistance, contact tugi@vendra.ee — we respond within 24 hours on business days.",
+        cta_title: "Ready to Create Quotes Faster?",
+        cta_sub: "Download the Vendra app on Google Play and create your first voice-powered quote directly from the job site.",
+        cta_btn: "Get it on Google Play",
+        footer_desc: "AI assistant for construction and renovation businesses. Turn site voice notes into accurate PDF quotes in seconds.",
+        footer_col_contact: "Contact",
+        footer_col_links: "Information",
+        footer_play: "Vendra on Google Play",
+        footer_privacy: "Privacy Policy",
+        footer_terms: "Subscription Terms",
+        footer_copy: "© 2026 CityChoice OÜ • Estonia • info@vendra.ee",
+        modal_email_lbl: "Company email",
+        modal_cancel: "Cancel",
+        modal_continue: "Continue to Stripe →",
+        modal_checkout_title: "Complete Your Vendra Subscription",
+        modal_checkout_desc: "Enter your company email address for invoices and account access.",
+        modal_portal_title: "Open Customer Portal",
+        modal_portal_desc: "Enter the email address linked to your subscription to manage your plan, card, or invoices.",
+        err_email: "Please enter a valid email address.",
+        err_server: "Connecting to server (waking up instance). Please try again in 10 seconds.",
+        banner_success: "Payment successful! Your Vendra subscription is now active.",
+        banner_canceled: "Checkout was canceled. You can choose a plan anytime."
+      },
+      ru: {
+        nav_how: "Как работает",
+        nav_features: "Возможности",
+        nav_pricing: "Тарифы",
+        nav_faq: "Частые вопросы",
+        nav_portal: "Управление подпиской",
+        nav_app: "Скачать",
+        hero_pill: "ИИ-инструмент для строительных компаний",
+        hero_title: "Сметы и предложения со стройплощадки за 30 секунд",
+        hero_sub: "Надиктуйте объём работ в телефон на эстонском, английском или русском языке. Vendra сопоставит данные с вашим прайс-листом и сразу сформирует готовое PDF-предложение.",
+        hero_cta_play: "Скачать в Google Play",
+        hero_cta_primary: "Выбрать тариф →",
+        hero_note_1: "✓ На основе вашего прайс-листа",
+        hero_note_2: "✓ Синхронизация телефона и веб-кабинета",
+        hero_note_3: "✓ Мгновенный экспорт в PDF",
+        mock_1_lbl: "🎙️ Голосовое сообщение на объекте",
+        mock_1_txt: "«Монтаж гипсокартона 45 квадратных метров, шпаклёвка и покраска в два слоя, плюс 18 метров плинтуса».",
+        mock_arrow: "↓ Vendra AI рассчитывает по вашему прайс-листу",
+        pdf_title: "Предложение #2026-048",
+        pdf_badge: "PDF готов",
+        pdf_row_1: "Монтаж и отделка гипсокартона (45 м²)",
+        pdf_row_2: "Установка плинтуса (18 пог. м)",
+        pdf_total: "Итого (без НДС)",
+        how_title: "Как Vendra экономит часы офисной работы",
+        how_sub: "Забудьте о вечерних таблицах Excel и ручном пересчёте позиций.",
+        step1_title: "Загрузите свой прайс-лист",
+        step1_desc: "Добавьте прайс-лист работ и материалов компании (Excel или CSV). Vendra всегда использует ваши цены.",
+        step2_title: "Надиктуйте объём работ",
+        step2_desc: "Запишите короткое голосовое сообщение на объекте на эстонском, английском или русском языке.",
+        step3_title: "Отправьте готовый PDF",
+        step3_desc: "Проверьте позиции, подтвердите и отправьте аккуратное коммерческое предложение клиенту прямо с телефона.",
+        feat_sec_title: "Создано для практической работы в строительстве",
+        feat_sec_sub: "Всё необходимое, чтобы сметы готовились быстрее и ни одна работа не была упущена.",
+        f1_title: "Из голоса в смету",
+        f1_desc: "Записывайте объёмы прямо на объекте, пока все детали свежи в памяти.",
+        f2_title: "Собственный прайс-лист",
+        f2_desc: "ИИ использует именно ваши расценки компании, а не случайные среднерыночные цены.",
+        f3_title: "Android-приложение и веб-версия",
+        f3_desc: "Начинайте расчёт на объекте в приложении Google Play, а прайс-листы и документы удобно ведите с компьютера.",
+        f4_title: "Три рабочих языка",
+        f4_desc: "Точное распознавание речи и строительной терминологии на эстонском, английском и русском языках.",
+        f5_title: "Полный контроль перед отправкой",
+        f5_desc: "ИИ готовит черновик, а вы проверяете и при необходимости корректируете каждую строку перед отправкой PDF.",
+        f6_title: "Безопасный доступ и оплата",
+        f6_desc: "Быстрый вход по подтверждению e-mail и прозрачная оплата с порталом самообслуживания.",
+        price_title: "Прозрачные B2B тарифы",
+        price_sub: "Начните с месячного тарифа или сэкономьте с годовым. Отменить подписку можно в любой момент.",
+        plan_m_name: "Vendra Starter",
+        plan_y_name: "Vendra Годовой",
+        per_month: "/ месяц",
+        per_year: "/ год",
+        vat_note: "+ НДС 24% (обратное налогообложение для плательщиков НДС в ЕС)",
+        save_tag: "2 месяца бесплатно (экономия 98 €)",
+        feat_1: "До 25 AI-предложений в месяц",
+        feat_2: "Загрузка собственного прайс-листа компании",
+        feat_3: "Распознавание речи на эстонском, английском и русском",
+        feat_4: "Реквизиты и логотип компании в PDF",
+        feat_5: "Без долгосрочных обязательств — отмена в любое время",
+        feat_y1: "Помощь в первичной настройке прайс-листа",
+        feat_y2: "Приоритетная поддержка клиентов",
+        btn_starter: "Месячный тариф (49 € + НДС)",
+        btn_yearly: "Годовой тариф (490 € + НДС)",
+        portal_prompt: "Уже есть активная подписка?",
+        portal_link: "Открыть портал клиента для управления счетами и подпиской",
+        faq_title: "Часто задаваемые вопросы",
+        faq_sub: "Короткие ответы об использовании Vendra и управлении подпиской.",
+        q1: "Откуда Vendra берёт цены для расчёта?",
+        a1: "Вы загружаете прайс-лист своей компании (Excel или CSV). Когда вы диктуете работы голосом, ИИ находит нужные позиции и расценки именно в вашем файле.",
+        q2: "Можно ли отредактировать смету перед отправкой клиенту?",
+        a2: "Да, всегда. ИИ формирует черновик предложения, который вы можете проверить и изменить перед созданием финального PDF.",
+        q3: "Где можно скачать мобильное приложение?",
+        a3: "Приложение Vendra для Android доступно в официальном магазине Google Play по кнопкам на этой странице.",
+        q4: "Как изменить или отменить подписку?",
+        a4: "Управлять подпиской и скачивать счета можно в любое время в портале клиента, либо написав нам на tugi@vendra.ee.",
+        terms_title: "Условия подписки и поддержка",
+        terms_sub: "Прозрачные B2B-условия для строительных компаний.",
+        term1_h: "Оплата и отмена подписки",
+        term1_p: "Подписка оплачивается авансом помесячно или ежегодно через Stripe. Отменить подписку можно в любое время в портале клиента; доступ сохраняется до конца оплаченного периода.",
+        term2_h: "Защита данных и поддержка",
+        term2_p: "Прайс-листы и данные компании используются исключительно для формирования ваших предложений. По всем вопросам пишите на tugi@vendra.ee — отвечаем в течение 24 часов по рабочим дням.",
+        cta_title: "Готовы составлять сметы быстрее?",
+        cta_sub: "Скачайте приложение Vendra в Google Play и создайте первое голосовое предложение прямо на объекте.",
+        cta_btn: "Скачать в Google Play",
+        footer_desc: "ИИ-ассистент для строительных и ремонтных компаний. Превращайте голосовые заметки в точные PDF-предложения.",
+        footer_col_contact: "Контакты",
+        footer_col_links: "Информация",
+        footer_play: "Vendra в Google Play",
+        footer_privacy: "Политика конфиденциальности",
+        footer_terms: "Условия подписки",
+        footer_copy: "© 2026 CityChoice OÜ • Эстония • info@vendra.ee",
+        modal_email_lbl: "E-mail компании",
+        modal_cancel: "Отмена",
+        modal_continue: "Перейти в Stripe →",
+        modal_checkout_title: "Оформление подписки Vendra",
+        modal_checkout_desc: "Введите рабочий e-mail компании для получения счетов и доступа к аккаунту.",
+        modal_portal_title: "Вход в портал клиента",
+        modal_portal_desc: "Введите e-mail, привязанный к подписке, для управления тарифом, картой или счетами.",
+        err_email: "Пожалуйста, введите корректный e-mail.",
+        err_server: "Сервер запускается. Пожалуйста, повторите попытку через 10 секунд.",
+        banner_success: "Оплата прошла успешно! Ваша подписка Vendra активирована.",
+        banner_canceled: "Оплата отменена. Вы можете выбрать тариф в любое время."
+      }
+    };
+
+    function resetModalButton() {
+      const submitBtn = document.getElementById("modalSubmitBtn");
+      submitBtn.disabled = false;
+      submitBtn.textContent = translations[currentLang].modal_continue;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = translations[lang] ? lang : "et";
+      localStorage.setItem("vendra_lang", currentLang);
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+
+      const dict = translations[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
     });
 
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-      });
+    function openCheckoutModal(plan) {
+      if (currentAbortController) {
+        currentAbortController.abort();
+        currentAbortController = null;
+      }
+      modalMode = "checkout";
+      selectedPlan = plan;
+      const dict = translations[currentLang];
+      document.getElementById("modalTitle").textContent = dict.modal_checkout_title;
+      document.getElementById("modalDesc").textContent = dict.modal_checkout_desc;
+      document.getElementById("modalError").style.display = "none";
+      resetModalButton();
+      document.getElementById("actionModal").classList.add("open");
+      document.getElementById("customerEmail").focus();
+    }
+
+    function openPortalModal() {
+      if (currentAbortController) {
+        currentAbortController.abort();
+        currentAbortController = null;
+      }
+      modalMode = "portal";
+      const dict = translations[currentLang];
+      document.getElementById("modalTitle").textContent = dict.modal_portal_title;
+      document.getElementById("modalDesc").textContent = dict.modal_portal_desc;
+      document.getElementById("modalError").style.display = "none";
+      resetModalButton();
+      document.getElementById("actionModal").classList.add("open");
+      document.getElementById("customerEmail").focus();
+    }
+
+    function closeModal() {
+      if (currentAbortController) {
+        currentAbortController.abort();
+        currentAbortController = null;
+      }
+      resetModalButton();
+      document.getElementById("actionModal").classList.remove("open");
+    }
+
+    async function postWithFallback(paths, payload, signal) {
+      let lastError = null;
+      for (const path of paths) {
+        try {
+          const res = await fetch(`${API_BASE_URL}${path}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal: signal
+          });
+          if (res.status === 404) continue;
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || "Request failed");
+          return data;
+        } catch (err) {
+          if (err.name === "AbortError") throw err;
+          lastError = err;
+        }
+      }
+      throw lastError || new Error("Endpoint unavailable");
+    }
+
+    async function submitModalAction() {
+      const emailInput = document.getElementById("customerEmail");
+      const errorEl = document.getElementById("modalError");
+      const submitBtn = document.getElementById("modalSubmitBtn");
+      const dict = translations[currentLang];
+      const email = emailInput.value.trim();
+
+      if (!email || !email.includes("@")) {
+        errorEl.textContent = dict.err_email;
+        errorEl.style.display = "block";
+        return;
+      }
+
+      if (currentAbortController) {
+        currentAbortController.abort();
+      }
+      currentAbortController = new AbortController();
+
+      errorEl.style.display = "none";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "...";
+
+      try {
+        if (modalMode === "checkout") {
+          const data = await postWithFallback(
+            ["/stripe/create-checkout-session", "/create-checkout-session", "/api/stripe/create-checkout-session"],
+            {
+              email: email,
+              plan: selectedPlan,
+              tier: selectedPlan,
+              billing_cycle: selectedPlan
+            },
+            currentAbortController.signal
+          );
+          const redirectUrl = data.checkout_url || data.url;
+          if (redirectUrl) {
+            window.location.href = redirectUrl;
+            return;
+          }
+        } else {
+          const data = await postWithFallback(
+            ["/stripe/create-portal-session", "/create-portal-session", "/api/stripe/create-portal-session"],
+            { email: email },
+            currentAbortController.signal
+          );
+          const portalUrl = data.portal_url || data.url;
+          if (portalUrl) {
+            window.location.href = portalUrl;
+            return;
+          }
+        }
+        throw new Error("No URL returned");
+      } catch (err) {
+        if (err.name === "AbortError") return;
+        errorEl.textContent = dict.err_server;
+        errorEl.style.display = "block";
+        resetModalButton();
+      }
+    }
+
+    // Initialize language and check Stripe redirect query params
+    applyLanguage(currentLang);
+    const params = new URLSearchParams(window.location.search);
+    const banner = document.getElementById("statusBanner");
+    if (params.get("success") === "true") {
+      banner.textContent = translations[currentLang].banner_success;
+      banner.classList.add("success");
+    } else if (params.get("canceled") === "true") {
+      banner.textContent = translations[currentLang].banner_canceled;
+      banner.classList.add("canceled");
+    }
+
+    // Reset modal button when returning via browser Back button
+    window.addEventListener("pageshow", () => {
+      resetModalButton();
     });
   </script>
 </body>
