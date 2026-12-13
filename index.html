@@ -670,7 +670,7 @@
               <div class="price-amount">49 € <span data-i18n="per_month">/ kuu</span></div>
               <div class="vat-note" data-i18n="vat_note">+ käibemaks 24% (KMKR ettevõtetele pöördmaksustamine EL-is)</div>
               <ul class="feature-list">
-                <li><span class="check">✓</span> <span data-i18n="feat_1">Piiramatu arv PDF-hinnapakkumisi</span></li>
+                <li><span class="check">✓</span> <span data-i18n="feat_1">Kuni 25 AI-põhist hinnapakkumist kuus</span></li>
                 <li><span class="check">✓</span> <span data-i18n="feat_2">Oma ettevõtte hinnakirja üleslaadimine</span></li>
                 <li><span class="check">✓</span> <span data-i18n="feat_3">Hääletuvastus eesti, inglise ja vene keeles</span></li>
                 <li><span class="check">✓</span> <span data-i18n="feat_4">Ettevõtte rekvisiidid ja logo PDF-il</span></li>
@@ -764,6 +764,7 @@
     let currentLang = localStorage.getItem("vendra_lang") || "et";
     let modalMode = "checkout";
     let selectedPlan = "starter";
+    let currentAbortController = null;
 
     const translations = {
       et: {
@@ -796,7 +797,7 @@
         per_year: "/ aasta",
         vat_note: "+ käibemaks 24% (KMKR ettevõtetele pöördmaksustamine EL-is)",
         save_tag: "2 kuud tasuta (säästad 98 €)",
-        feat_1: "Piiramatu arv PDF-hinnapakkumisi",
+        feat_1: "Kuni 25 AI-põhist hinnapakkumist kuus",
         feat_2: "Oma ettevõtte hinnakirja üleslaadimine",
         feat_3: "Hääletuvastus eesti, inglise ja vene keeles",
         feat_4: "Ettevõtte rekvisiidid ja logo PDF-il",
@@ -951,6 +952,12 @@
       }
     };
 
+    function resetModalButton() {
+      const submitBtn = document.getElementById("modalSubmitBtn");
+      submitBtn.disabled = false;
+      submitBtn.textContent = translations[currentLang].modal_continue;
+    }
+
     function applyLanguage(lang) {
       currentLang = translations[lang] ? lang : "et";
       localStorage.setItem("vendra_lang", currentLang);
@@ -972,44 +979,61 @@
     });
 
     function openCheckoutModal(plan) {
+      if (currentAbortController) {
+        currentAbortController.abort();
+        currentAbortController = null;
+      }
       modalMode = "checkout";
       selectedPlan = plan;
       const dict = translations[currentLang];
       document.getElementById("modalTitle").textContent = dict.modal_checkout_title;
       document.getElementById("modalDesc").textContent = dict.modal_checkout_desc;
       document.getElementById("modalError").style.display = "none";
+      resetModalButton();
       document.getElementById("actionModal").classList.add("open");
       document.getElementById("customerEmail").focus();
     }
 
     function openPortalModal() {
+      if (currentAbortController) {
+        currentAbortController.abort();
+        currentAbortController = null;
+      }
       modalMode = "portal";
       const dict = translations[currentLang];
       document.getElementById("modalTitle").textContent = dict.modal_portal_title;
       document.getElementById("modalDesc").textContent = dict.modal_portal_desc;
       document.getElementById("modalError").style.display = "none";
+      resetModalButton();
       document.getElementById("actionModal").classList.add("open");
       document.getElementById("customerEmail").focus();
     }
 
     function closeModal() {
+      if (currentAbortController) {
+        currentAbortController.abort();
+        currentAbortController = null;
+      }
+      resetModalButton();
       document.getElementById("actionModal").classList.remove("open");
     }
 
-    async function postWithFallback(paths, payload) {
+    async function postWithFallback(paths, payload, signal) {
       let lastError = null;
       for (const path of paths) {
         try {
           const res = await fetch(`${API_BASE_URL}${path}`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(payload),
+            signal: signal
           });
           if (res.status === 404) continue;
           const data = await res.json();
           if (!res.ok) throw new Error(data.detail || "Request failed");
           return data;
         } catch (err) {
+          if (err.name === "AbortError") throw err;
           lastError = err;
         }
       }
@@ -1029,9 +1053,13 @@
         return;
       }
 
+      if (currentAbortController) {
+        currentAbortController.abort();
+      }
+      currentAbortController = new AbortController();
+
       errorEl.style.display = "none";
       submitBtn.disabled = true;
-      const originalText = submitBtn.textContent;
       submitBtn.textContent = "...";
 
       try {
@@ -1043,7 +1071,8 @@
               plan: selectedPlan,
               tier: selectedPlan,
               billing_cycle: selectedPlan
-            }
+            },
+            currentAbortController.signal
           );
           const redirectUrl = data.checkout_url || data.url;
           if (redirectUrl) {
@@ -1053,7 +1082,8 @@
         } else {
           const data = await postWithFallback(
             ["/stripe/create-portal-session", "/create-portal-session", "/api/stripe/create-portal-session"],
-            { email: email }
+            { email: email },
+            currentAbortController.signal
           );
           const portalUrl = data.portal_url || data.url;
           if (portalUrl) {
@@ -1063,10 +1093,10 @@
         }
         throw new Error("No URL returned");
       } catch (err) {
+        if (err.name === "AbortError") return;
         errorEl.textContent = dict.err_server;
         errorEl.style.display = "block";
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalText;
+        resetModalButton();
       }
     }
 
@@ -1081,6 +1111,11 @@
       banner.textContent = translations[currentLang].banner_canceled;
       banner.classList.add("canceled");
     }
+
+    // Reset modal button when returning via browser Back button
+    window.addEventListener("pageshow", () => {
+      resetModalButton();
+    });
   </script>
 </body>
 </html>
