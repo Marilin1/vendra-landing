@@ -88,7 +88,7 @@
       align-items: center;
       justify-content: space-between;
       height: 72px;
-      gap: 16px;
+      gap: 12px;
     }
 
     .brand {
@@ -129,7 +129,7 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .lang-switch {
@@ -143,9 +143,9 @@
     .lang-btn {
       border: none;
       background: transparent;
-      padding: 5px 9px;
+      padding: 5px 8px;
       border-radius: 7px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
@@ -170,6 +170,7 @@
       cursor: pointer;
       border: none;
       transition: all 0.18s ease;
+      white-space: nowrap;
     }
 
     .btn-primary {
@@ -196,8 +197,8 @@
     }
 
     .btn-sm {
-      padding: 8px 14px;
-      font-size: 0.85rem;
+      padding: 8px 13px;
+      font-size: 0.84rem;
     }
 
     /* Hero */
@@ -779,6 +780,16 @@
         display: none;
       }
     }
+
+    @media (max-width: 480px) {
+      .brand span:last-child {
+        display: none;
+      }
+      .btn-sm {
+        padding: 7px 10px;
+        font-size: 0.8rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -809,6 +820,7 @@
           <button class="lang-btn" data-lang="en">EN</button>
           <button class="lang-btn" data-lang="ru">RU</button>
         </div>
+        <a href="/dashboard.html" class="btn btn-outline btn-sm" data-i18n="nav_login">Logi sisse</a>
         <button class="btn btn-outline btn-sm hide-mobile" onclick="openPortalModal()" data-i18n="nav_portal">Halda tellimust</button>
         <a href="https://play.google.com/store/apps/details?id=ee.citychoice.vendra" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="nav_app">Lae äpp</a>
       </div>
@@ -1090,6 +1102,7 @@
         <div class="footer-col">
           <h4 data-i18n="footer_col_links">Teave</h4>
           <ul>
+            <li><a href="/dashboard.html" data-i18n="nav_login">Logi sisse</a></li>
             <li><a href="https://citychoice.ee" target="_blank" rel="noopener">CityChoice OÜ</a></li>
             <li><a href="https://citychoice.ee/privaatsuspoliitika/" target="_blank" rel="noopener" data-i18n="footer_privacy">Privaatsuspoliitika</a></li>
             <li><a href="#terms" data-i18n="footer_terms">Tellimistingimused</a></li>
@@ -1134,6 +1147,7 @@
         nav_features: "Võimalused",
         nav_pricing: "Paketid",
         nav_faq: "KKK",
+        nav_login: "Logi sisse",
         nav_portal: "Halda tellimust",
         nav_app: "Lae äpp",
         hero_pill: "AI-põhine tööriist ehitusettevõtetele",
@@ -1236,6 +1250,7 @@
         nav_features: "Features",
         nav_pricing: "Pricing",
         nav_faq: "FAQ",
+        nav_login: "Log in",
         nav_portal: "Manage subscription",
         nav_app: "Get App",
         hero_pill: "AI-Powered Tool for Construction Companies",
@@ -1338,6 +1353,7 @@
         nav_features: "Возможности",
         nav_pricing: "Тарифы",
         nav_faq: "Частые вопросы",
+        nav_login: "Войти",
         nav_portal: "Управление подпиской",
         nav_app: "Скачать",
         hero_pill: "ИИ-инструмент для строительных компаний",
