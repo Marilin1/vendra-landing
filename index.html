@@ -790,7 +790,26 @@
         font-size: 0.8rem;
       }
     }
-  </style>
+  
+    /* ---------- Example quote module ---------- */
+    .ex-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:start;max-width:1020px;margin:0 auto}
+    .ex-say{background:var(--accent-soft);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+    .ex-say-head{font-weight:700;margin-bottom:10px}
+    .ex-say-text{font-size:1.05rem;line-height:1.55;color:#334155;margin:0}
+    .ex-doc{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+    .ex-doc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .ex-doc-title{font-weight:800;font-size:1.1rem;letter-spacing:.02em;text-transform:uppercase}
+    .ex-badge{background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+    .ex-table{width:100%;border-collapse:collapse;font-size:.92rem}
+    .ex-table th{text-align:left;color:var(--muted);font-weight:600;border-bottom:2px solid var(--border);padding:8px 6px}
+    .ex-table td{border-bottom:1px solid var(--border);padding:9px 6px}
+    .ex-table th:nth-child(n+2),.ex-table td:nth-child(n+2){text-align:right;white-space:nowrap}
+    .ex-table tfoot td{border-bottom:none;font-weight:600}
+    .ex-table tfoot .ex-total td{border-top:2px solid var(--border);font-size:1.05rem;font-weight:800;color:var(--accent)}
+    .ex-note{text-align:center;color:var(--muted);max-width:720px;margin:22px auto 0}
+    .ex-cta{text-align:center;margin-top:18px}
+    @media(max-width:860px){.ex-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -809,6 +828,7 @@
 
       <nav class="nav-links">
         <a href="#how" data-i18n="nav_how">Kuidas töötab</a>
+      <a href="#example" data-i18n="nav_example">Näidis</a>
         <a href="#features" data-i18n="nav_features">Võimalused</a>
         <a href="#pricing" data-i18n="nav_pricing">Paketid</a>
         <a href="#faq" data-i18n="nav_faq">KKK</a>
@@ -914,7 +934,47 @@
     </section>
 
     <!-- Features -->
-    <section id="features" class="section-white">
+      <!-- Example quote -->
+  <section id="example">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="ex_title">Näidispakkumine: häälest valmis PDF-iks</h2>
+        <p data-i18n="ex_sub">Üks päris näide — objektil öeldud sõnadest saab selline kontrollitud ja kliendile saadetav pakkumine.</p>
+      </div>
+      <div class="ex-grid">
+        <div class="ex-say">
+          <div class="ex-say-head">🎤 <span data-i18n="ex_say_title">Sina ütled objektil</span></div>
+          <p class="ex-say-text" data-i18n="ex_say_text">„Vannitoa remont: vana plaadi eemaldus 18 ruutmeetrit, uue plaadi paigaldus 18 ruutmeetrit, torutööd üks komplekt ja lae värvimine 6 ruutmeetrit.“</p>
+        </div>
+        <div class="ex-doc">
+          <div class="ex-doc-head">
+            <span class="ex-doc-title" data-i18n="ex_doc_title">Hinnapakkumine</span>
+            <span class="ex-badge" data-i18n="ex_demo">Näidis</span>
+          </div>
+          <table class="ex-table">
+            <thead>
+              <tr><th data-i18n="ex_col_work">Töö</th><th data-i18n="ex_col_qty">Kogus</th><th data-i18n="ex_col_price">Ühikuhind</th><th data-i18n="ex_col_sum">Summa</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-i18n="ex_r1">Vana plaadi eemaldus</td><td>18 m²</td><td>12,00 €</td><td>216,00 €</td></tr>
+              <tr><td data-i18n="ex_r2">Plaatimistööd (põrand ja seinad)</td><td>18 m²</td><td>45,00 €</td><td>810,00 €</td></tr>
+              <tr><td><span data-i18n="ex_r3">Torutööd</span></td><td>1 <span data-i18n="ex_unit_set">kompl</span></td><td>350,00 €</td><td>350,00 €</td></tr>
+              <tr><td data-i18n="ex_r4">Lae värvimine</td><td>6 m²</td><td>9,00 €</td><td>54,00 €</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td colspan="3" data-i18n="ex_subtotal">Kokku ilma käibemaksuta</td><td>1 430,00 €</td></tr>
+              <tr><td colspan="3" data-i18n="ex_vat">Käibemaks 24%</td><td>343,20 €</td></tr>
+              <tr class="ex-total"><td colspan="3" data-i18n="ex_total">Kokku</td><td>1 773,20 €</td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+      <p class="ex-note" data-i18n="ex_note">Hinnad on näitlikud — sinu pakkumistes tulevad kõik ühikuhinnad sinu ettevõtte enda hinnakirjast ja iga rea saad enne saatmist üle vaadata.</p>
+      <div class="ex-cta"><a class="btn btn-primary" href="#pricing" data-i18n="ex_cta">Koosta oma esimene pakkumine</a></div>
+    </div>
+  </section>
+
+<section id="features" class="section-white">
       <div class="container">
         <div class="section-head">
           <h2 data-i18n="feat_sec_title">Loodud praktiliseks tööks ehitusvaldkonnas</h2>
@@ -1168,6 +1228,27 @@
         pdf_total: "Kokku (km-ta)",
         how_title: "Kuidas Vendra säästab tunde kontoritööd?",
         how_sub: "Unusta õhtused Exceli tabelid ja märkmikust ümberkirjutamine.",
+        nav_example: "Näidis",
+        ex_title: "Näidispakkumine: häälest valmis PDF-iks",
+        ex_sub: "Üks päris näide — objektil öeldud sõnadest saab selline kontrollitud ja kliendile saadetav pakkumine.",
+        ex_say_title: "Sina ütled objektil",
+        ex_say_text: "„Vannitoa remont: vana plaadi eemaldus 18 ruutmeetrit, uue plaadi paigaldus 18 ruutmeetrit, torutööd üks komplekt ja lae värvimine 6 ruutmeetrit.“",
+        ex_doc_title: "Hinnapakkumine",
+        ex_demo: "Näidis",
+        ex_col_work: "Töö",
+        ex_col_qty: "Kogus",
+        ex_col_price: "Ühikuhind",
+        ex_col_sum: "Summa",
+        ex_r1: "Vana plaadi eemaldus",
+        ex_r2: "Plaatimistööd (põrand ja seinad)",
+        ex_r3: "Torutööd",
+        ex_r4: "Lae värvimine",
+        ex_unit_set: "kompl",
+        ex_subtotal: "Kokku ilma käibemaksuta",
+        ex_vat: "Käibemaks 24%",
+        ex_total: "Kokku",
+        ex_note: "Hinnad on näitlikud — sinu pakkumistes tulevad kõik ühikuhinnad sinu ettevõtte enda hinnakirjast ja iga rea saad enne saatmist üle vaadata.",
+        ex_cta: "Koosta oma esimene pakkumine",
         step1_title: "Laadi üles oma hinnakiri",
         step1_desc: "Lisa ettevõtte tööde ja materjalide hinnakiri (Excel või CSV). Vendra kasutab alati sinu enda hindu.",
         step2_title: "Räägi tööd sisse",
@@ -1271,6 +1352,27 @@
         pdf_total: "Total (excl. VAT)",
         how_title: "How Vendra Saves Hours of Office Work",
         how_sub: "Eliminate late-night spreadsheets and manual price lookups.",
+        nav_example: "Sample",
+        ex_title: "Sample quote: from voice to finished PDF",
+        ex_sub: "A real example — the words you say on site become a checked, client-ready quote like this.",
+        ex_say_title: "You say, on site",
+        ex_say_text: "“Bathroom renovation: remove old tiles 18 square metres, install new tiles 18 square metres, plumbing one set, and paint the ceiling 6 square metres.”",
+        ex_doc_title: "Quote",
+        ex_demo: "Sample",
+        ex_col_work: "Work",
+        ex_col_qty: "Qty",
+        ex_col_price: "Unit price",
+        ex_col_sum: "Amount",
+        ex_r1: "Old tile removal",
+        ex_r2: "Tiling (floor and walls)",
+        ex_r3: "Plumbing",
+        ex_r4: "Ceiling painting",
+        ex_unit_set: "set",
+        ex_subtotal: "Subtotal excl. VAT",
+        ex_vat: "VAT 24%",
+        ex_total: "Total",
+        ex_note: "Prices are illustrative — in your quotes every unit price comes from your own company price list, and you can review every line before sending.",
+        ex_cta: "Create your first quote",
         step1_title: "Upload your price list",
         step1_desc: "Import your company labor and material price list (Excel or CSV). Vendra always uses your exact rates.",
         step2_title: "Record a voice note",
@@ -1374,6 +1476,27 @@
         pdf_total: "Итого (без НДС)",
         how_title: "Как Vendra экономит часы офисной работы",
         how_sub: "Забудьте о вечерних таблицах Excel и ручном пересчёте позиций.",
+        nav_example: "Пример",
+        ex_title: "Пример сметы: от голоса до готового PDF",
+        ex_sub: "Настоящий пример — слова, сказанные на объекте, превращаются в такую проверенную смету для клиента.",
+        ex_say_title: "Вы говорите на объекте",
+        ex_say_text: "«Ремонт ванной: демонтаж старой плитки 18 квадратных метров, укладка новой плитки 18 квадратных метров, сантехника один комплект и покраска потолка 6 квадратных метров.»",
+        ex_doc_title: "Коммерческое предложение",
+        ex_demo: "Пример",
+        ex_col_work: "Работа",
+        ex_col_qty: "Кол-во",
+        ex_col_price: "Цена за ед.",
+        ex_col_sum: "Сумма",
+        ex_r1: "Демонтаж старой плитки",
+        ex_r2: "Плиточные работы (пол и стены)",
+        ex_r3: "Сантехнические работы",
+        ex_r4: "Покраска потолка",
+        ex_unit_set: "компл.",
+        ex_subtotal: "Итого без НДС",
+        ex_vat: "НДС 24%",
+        ex_total: "Итого",
+        ex_note: "Цены указаны для примера — в ваших сметах все расценки берутся из прайс-листа вашей компании, и каждую строку можно проверить перед отправкой.",
+        ex_cta: "Составить первую смету",
         step1_title: "Загрузите свой прайс-лист",
         step1_desc: "Добавьте прайс-лист работ и материалов компании (Excel или CSV). Vendra всегда использует ваши цены.",
         step2_title: "Надиктуйте объём работ",
